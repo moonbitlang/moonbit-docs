@@ -28,7 +28,7 @@ msgid ""
 "take the form `#attribute(...)`. An attribute occupies the entire line, "
 "and newlines are not allowed within it. Attributes do not normally affect"
 " the meaning of programs. Unused attributes will be reported as warnings."
-msgstr ""
+msgstr "属性是置于源代码中各种结构之前的注解，形式为 `#attribute(...)`。一个属性独占一整行，其中不允许换行。属性通常不影响程序的含义。未使用的属性会被报告为警告。"
 
 #: ../../language/attributes.md:7
 msgid "The syntax of attributes is defined as follows:"
@@ -139,7 +139,7 @@ msgid ""
 " emits a warning when the deprecated API is used, and if the API is "
 "listed in completion, it will be shown with a strikethrough style. For "
 "example:"
-msgstr ""
+msgstr "`#deprecated` 属性用于将 API 标记为弃用。使用弃用的 API 时，MoonBit 会发出警告；如果该 API 出现在补全列表中，它会以删除线样式显示。例如："
 
 #: ../../language/attributes/deprecated.md:8
 msgid ""
@@ -222,11 +222,11 @@ msgid ""
 "Marks the item as deprecated with a default warning message, but skips "
 "emitting warnings within the same package. When both a message and "
 "`skip_current_package` are present, either argument order is accepted."
-msgstr ""
+msgstr "将 API 标记为弃用并使用默认的警告信息，但是在同一个包内使用时不触发警告。同时提供警告信息和 `skip_current_package` 时，两个参数的顺序可以任意。"
 
 #: ../../language/attributes/alert.md:2
 msgid "Alert Attribute"
-msgstr ""
+msgstr "`alert` 属性"
 
 #: ../../language/attributes/alert.md:4
 msgid ""
@@ -253,7 +253,7 @@ msgstr "第一个参数是 alert 类别，第二个参数是展示给用户的�
 msgid ""
 "For more detail, see [alert warning](/toolchain/moon/package.md#alert-"
 "warning)."
-msgstr ""
+msgstr "更多细节见 [alert 警告](/toolchain/moon/package.md#alert-warning)。"
 
 #: ../../language/attributes/alias.md:2
 msgid "Alias Attribute"
@@ -352,7 +352,7 @@ msgid ""
 "To graceful migration from old API to new API, you can rename the old API"
 " directly, and create an alias with the old name, mark it as deprecated. "
 "For example:"
-msgstr ""
+msgstr "如果要将旧的 API 平滑地迁移到新的 API，可以直接重命名旧的 API，然后用旧的名字创建一个别名，并将它标记为弃用。例如："
 
 #: ../../language/attributes/alias.md:40
 msgid ""
@@ -370,7 +370,7 @@ msgstr "`label_migration` 属性"
 msgid ""
 "The `#label_migration` attribute is used to help you safely evolve your "
 "API by warning users during the transition period."
-msgstr ""
+msgstr "`#label_migration` 属性通过在过渡期间向用户发出警告，帮助你安全地演进 API。"
 
 #: ../../language/attributes/label_migration.md:7
 msgid "It has three following forms:"
@@ -386,7 +386,7 @@ msgid ""
 "parameter. You can use `fill=true` when you want to eventually make an "
 "optional parameter required. You can use `fill=false` when you want to "
 "eventually remove an optional parameter."
-msgstr ""
+msgstr "`fill` 参数用于重构可选参数。如果你想最终将一个可选参数改为必选，可以使用 `fill=true`；如果你想最终移除一个可选参数，可以使用 `fill=false`。"
 
 #: ../../language/attributes/label_migration.md:16
 #: ../../language/attributes/label_migration.md:31
@@ -416,7 +416,7 @@ msgid ""
 " is used positionally (without a label), the compiler reports a warning. "
 "This is useful when you want to change a positional parameter to a "
 "labelled parameter without breaking the downstream code."
-msgstr ""
+msgstr "`allow_positional` 参数用于允许在不提供标签的情况下使用带标签的参数。当该参数按位置使用（不带标签）时，编译器会报告警告。如果你想将位置参数改为带标签的参数，同时不破坏下游代码，这会很有用。"
 
 #: ../../language/attributes/label_migration.md:33
 msgid ""
@@ -437,7 +437,7 @@ msgid ""
 "backward compatibility. If a warning message is provided, the compiler "
 "warns when using the alias; otherwise, the alias can be used without "
 "warnings."
-msgstr ""
+msgstr "alias 参数允许为带标签的参数提供一个替代名称。重命名参数时，这有助于保持向后兼容。如果提供了警告信息，编译器会在使用该别名时发出警告；否则，使用该别名不会产生警告。"
 
 #: ../../language/attributes/label_migration.md:48
 msgid ""
@@ -467,7 +467,7 @@ msgid ""
 "but it is used to hint that a type will change its visibility in the "
 "future. For outside usages, if the usage will be invalidated by the "
 "visibility change in future, a warning will be emitted."
-msgstr ""
+msgstr "`#visibility` 属性与 `#deprecated` 属性类似，但它用于提示一个类型将来会改变可见性。对于外部的使用，如果某处用法会因为将来的可见性变化而失效，就会发出警告。"
 
 #: ../../language/attributes/visibility.md:11
 msgid ""
@@ -511,7 +511,7 @@ msgstr ""
 msgid ""
 "The `#visibility` attribute takes a required `change_to` argument and an "
 "optional `message` argument."
-msgstr ""
+msgstr "`#visibility` 属性接受一个必选参数 `change_to` 和一个可选参数 `message`。"
 
 #: ../../language/attributes/visibility.md:20
 msgid ""
@@ -549,7 +549,7 @@ msgstr "创建该类型的实例、变更实例的字段的值、对它的实例
 msgid ""
 "The optional `message` argument is a string that provides additional "
 "information about the visibility change."
-msgstr ""
+msgstr "可选参数 `message` 是一个字符串，用于提供关于可见性变化的额外信息。"
 
 #: ../../language/attributes/non_exhaustive.md:2
 msgid "Non-exhaustive Enum Attribute"
@@ -624,7 +624,7 @@ msgid ""
 "The `#internal` attribute is used to mark a function, type, or trait as "
 "internal. Any usage of the internal function or type in other modules "
 "will emit an alert warning."
-msgstr ""
+msgstr "`#internal` 属性用于将函数、类型或特征标记为内部的。在其他模块中使用内部的函数或类型时，都会发出 alert 警告。"
 
 #: ../../language/attributes/internal.md:7
 msgid ""
@@ -640,7 +640,7 @@ msgid ""
 "optional `message` argument. `category` is a identifier that indicates "
 "the category of the alert, and `message` is a string that provides "
 "additional message for the alert."
-msgstr ""
+msgstr "internal 属性接受一个必选参数 `category` 和一个可选参数 `message`。`category` 是一个标识符，表示 alert 的类别；`message` 是一个字符串，为 alert 提供额外的信息。"
 
 #: ../../language/attributes/internal.md:18
 msgid ""
@@ -653,7 +653,7 @@ msgstr ""
 
 #: ../../language/attributes/doc_hidden.md:2
 msgid "Doc Hidden Attribute"
-msgstr ""
+msgstr "`doc(hidden)` 属性"
 
 #: ../../language/attributes/doc_hidden.md:4
 msgid "The `#doc(hidden)` attribute hides an API from generated documentation."
@@ -682,13 +682,13 @@ msgid ""
 "The `#warnings` attribute is used to configure warning settings for a "
 "specific top-level declaration. It can enable, disable or treat an "
 "enabled warning as error for specific warnings in that declaration."
-msgstr ""
+msgstr "`#warnings` 属性用于为特定的顶层声明配置警告。在该声明内，它可以针对特定的警告进行启用、关闭，或者将已启用的警告视为错误。"
 
 #: ../../language/attributes/warnings.md:8
 msgid ""
 "The argument is a string that specifies the warning list. It can contain "
 "multiple warning names, each prefixed with a sign:"
-msgstr ""
+msgstr "它的参数是一个指定警告列表的字符串，可以包含多个警告名称，每个名称都以一个符号作为前缀："
 
 #: ../../language/attributes/warnings.md:11
 msgid ""
@@ -731,7 +731,7 @@ msgstr "目前这个属性只对部分特定的警告工作。"
 msgid ""
 "To learn more about warning names, see [warning "
 "list](/toolchain/moon/package.md#warnings-list)."
-msgstr ""
+msgstr "要了解更多关于警告名称的信息，见[警告列表](/toolchain/moon/package.md#warnings-list)。"
 
 #: ../../language/attributes/must_implement_one.md:2
 msgid "Must Implement One Attribute"
@@ -801,7 +801,7 @@ msgstr "同一个 trait 上可以使用多个 `#must_implement_one` 属性，以
 
 #: ../../language/attributes/inline.md:2
 msgid "Inline Attribute"
-msgstr ""
+msgstr "`inline` 属性"
 
 #: ../../language/attributes/inline.md:4
 msgid ""
@@ -1030,11 +1030,11 @@ msgid ""
 "The `#skip` attribute is used to skip a single test block. It can be "
 "written as `#skip` or with a reason, such as `#skip(\"blocked by external"
 " service\")`. The type checking will still be performed."
-msgstr ""
+msgstr "`#skip` 属性用于跳过单个测试块。它可以写作 `#skip`，也可以附带原因，例如 `#skip(\"blocked by external service\")`。类型检查仍然会执行。"
 
 #: ../../language/attributes/coverage_skip.md:2
 msgid "Coverage Skip Attribute"
-msgstr ""
+msgstr "`coverage.skip` 属性"
 
 #: ../../language/attributes/coverage_skip.md:4
 msgid ""
