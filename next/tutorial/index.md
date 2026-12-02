@@ -9,10 +9,6 @@ Here are some tutorials that may help you learn the programming language:
 - [Native CLI Quickstart](./cli-quickstart.md)
 - [Fullstack in One MoonBit Project](./fullstack-one-project.md)
 
-## Language Transition Guides
-
-- [MoonBit for Go Programmers](./for-go-programmers/index.md)
-
 ```{only} html
 [Download this section in Markdown](path:/download/tutorial/summary.md)
 ```
