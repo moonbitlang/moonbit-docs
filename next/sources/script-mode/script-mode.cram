@@ -6,10 +6,12 @@ Script mode command transcript
   hello
 
   $ moon run "$TESTDIR/import-all.mbtx" | tr -d '\r'
+  Warning: Importing all symbols from `moonbitlang/core/queue` with `*` is deprecated. Use qualified names or explicit `using` declarations. (?)
   3
   2
 
   $ moonx "$TESTDIR/import-all.mbtx" | tr -d '\r'
+  Warning: Importing all symbols from `moonbitlang/core/queue` with `*` is deprecated. Use qualified names or explicit `using` declarations. (?)
   3
   2
 
