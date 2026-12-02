@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MoonBit \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-18 15:07+0800\n"
+"POT-Creation-Date: 2026-12-02 18:40+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -74,9 +74,12 @@ msgid ""
 "[E3001](/language/error_codes/E3001.md). For example, an async script can"
 " import the standard library's `moonbitlang/core/async` package in "
 "frontmatter:"
-msgstr "在 `.mbtx` 中，使用与包配置相同的语法，在文件开头由 `---` 行包围的 frontmatter 中声明导入。导入必须位于 frontmatter 内；写在外面会报 [E3001](/language/error_codes/E3001.md)。例如，异步脚本可以在 frontmatter 中导入标准库的 `moonbitlang/core/async` 包："
+msgstr ""
+"在 `.mbtx` 中，使用与包配置相同的语法，在文件开头由 `---` 行包围的 frontmatter 中声明导入。导入必须位于 "
+"frontmatter 内；写在外面会报 [E3001](/language/error_codes/E3001.md)。例如，异步脚本可以在 "
+"frontmatter 中导入标准库的 `moonbitlang/core/async` 包："
 
-#: ../../toolchain/moon/script-mode.md:39
+#: ../../toolchain/moon/script-mode.md:40
 msgid ""
 "---\n"
 "import {\n"
@@ -91,48 +94,40 @@ msgid ""
 "}\n"
 msgstr ""
 
-#: ../../toolchain/moon/script-mode.md:43
+#: ../../toolchain/moon/script-mode.md:44
 msgid "Run this example with `moon run --target native async.mbtx`."
 msgstr "使用 `moon run --target native async.mbtx` 运行这个示例。"
 
 #: ../../toolchain/moon/script-mode.md:46
 msgid ""
-"Running this script currently reports an experimental-package warning. "
-"Unlike `moon.pkg`, script frontmatter does not support the `options"
-"(\"allow-experimental-packages\": true)` opt-in. The warning does not "
-"prevent the script from running."
-msgstr "运行这个脚本目前会产生实验性包警告。与 `moon.pkg` 不同，脚本 frontmatter 不支持 `options(\"allow-experimental-packages\": true)` 设置。该警告不会阻止脚本运行。"
-
-#: ../../toolchain/moon/script-mode.md:52
-msgid ""
 "For third-party dependencies, import paths can optionally include a "
 "version `@version` after the module name, in the form "
 "`author/module@version/package`. All imported packages from the same "
 "module must use the same version."
-msgstr "对于第三方依赖，导入路径可以在模块名后添加 `@version`，形式为 `author/module@version/package`。同一模块的所有导入包必须使用相同版本。"
+msgstr ""
+"对于第三方依赖，导入路径可以在模块名后添加 `@version`，形式为 "
+"`author/module@version/package`。同一模块的所有导入包必须使用相同版本。"
 
-#: ../../toolchain/moon/script-mode.md:52
+#: ../../toolchain/moon/script-mode.md:50
 msgid ""
 "If the import path is not explicitly versioned, it uses the latest "
 "version in the local registry index."
 msgstr "如果导入路径没有显式指定版本，则会使用本地索引中的最新版本。"
 
-#: ../../toolchain/moon/script-mode.md:59
+#: ../../toolchain/moon/script-mode.md:53
 msgid ""
 "Standard library imports such as `moonbitlang/core/async` use the version"
 " bundled with the toolchain and do not need a version in the import path."
 msgstr "`moonbitlang/core/async` 等标准库导入使用工具链自带的版本，无需在导入路径中指定版本。"
 
-#: ../../toolchain/moon/script-mode.md:55
+#: ../../toolchain/moon/script-mode.md:56
 msgid ""
 "A script may add `*` after an import to bring all definitions from that "
-"package into its scope. The import may also set a custom package alias with "
-"`@alias`:"
-msgstr ""
-"脚本可以在导入后添加 `*`，将该包中的所有定义引入当前作用域。还可以用 "
-"`@alias` 为该导入设置自定义包别名："
+"package into its scope. The import may also set a custom package alias "
+"with `@alias`:"
+msgstr "脚本可以在导入后添加 `*`，将该包中的所有定义引入当前作用域。还可以用 `@alias` 为该导入设置自定义包别名："
 
-#: ../../toolchain/moon/script-mode.md:58
+#: ../../toolchain/moon/script-mode.md:59
 msgid ""
 "---\n"
 "import {\n"
@@ -149,31 +144,32 @@ msgid ""
 "}\n"
 msgstr ""
 
-#: ../../toolchain/moon/script-mode.md:62
+#: ../../toolchain/moon/script-mode.md:63
 msgid ""
-"The package alias remains available, so the example can use both `Queue` and "
-"`@q.Queue`. Without an explicit `@alias`, the package's default alias is "
-"used. Import-all syntax is limited to `.mbtx` scripts; regular packages "
-"should use package aliases or `using` declarations. Prefer explicit imports "
-"when name conflicts would make a script difficult to read."
+"The package alias remains available, so the example can use both `Queue` "
+"and `@q.Queue`. Without an explicit `@alias`, the package's default alias"
+" is used. Import-all syntax is limited to `.mbtx` scripts; regular "
+"packages should use package aliases or `using` declarations. Prefer "
+"explicit imports when name conflicts would make a script difficult to "
+"read."
 msgstr ""
-"包别名仍然可用，因此示例可以同时使用 `Queue` 和 `@q.Queue`。未显式指定 "
-"`@alias` 时，使用包的默认别名。全量导入语法仅限 `.mbtx` 脚本；普通包应使用"
-"包别名或 `using` 声明。当名称冲突会让脚本难以阅读时，优先使用显式导入。"
+"包别名仍然可用，因此示例可以同时使用 `Queue` 和 `@q.Queue`。未显式指定 `@alias` "
+"时，使用包的默认别名。全量导入语法仅限 `.mbtx` 脚本；普通包应使用包别名或 `using` "
+"声明。当名称冲突会让脚本难以阅读时，优先使用显式导入。"
 
-#: ../../toolchain/moon/script-mode.md:68
+#: ../../toolchain/moon/script-mode.md:69
 msgid "Test a `.mbtx` script"
 msgstr "测试 `.mbtx` 脚本"
 
-#: ../../toolchain/moon/script-mode.md:70
+#: ../../toolchain/moon/script-mode.md:71
 msgid "Pass a script path to `moon test` to test that script by itself:"
 msgstr "将脚本路径传给 `moon test`，即可单独测试该脚本："
 
-#: ../../toolchain/moon/script-mode.md:72
+#: ../../toolchain/moon/script-mode.md:73
 msgid "moon test script.mbtx\n"
 msgstr ""
 
-#: ../../toolchain/moon/script-mode.md:76
+#: ../../toolchain/moon/script-mode.md:77
 msgid ""
 "The script must define `fn main`, but the generated test entrypoint does "
 "not run it. An explicit `.mbtx` path selects only that script, even when "
@@ -183,33 +179,33 @@ msgstr ""
 "脚本必须定义 `fn main`，但生成的测试入口不会运行它。即使脚本位于项目内，显式传入 `.mbtx` "
 "路径也只会测试该脚本；反过来，对整个包运行测试时不会包含 `.mbtx` 脚本。"
 
-#: ../../toolchain/moon/script-mode.md:81
+#: ../../toolchain/moon/script-mode.md:82
 msgid "Run a `.mbtx` script from stdin"
 msgstr "从 stdin 运行 `.mbtx` 脚本"
 
-#: ../../toolchain/moon/script-mode.md:83
+#: ../../toolchain/moon/script-mode.md:84
 msgid "Moon supports running a `.mbtx` script from stdin:"
 msgstr "Moon 支持从 stdin 运行 `.mbtx` 脚本："
 
-#: ../../toolchain/moon/script-mode.md:85
+#: ../../toolchain/moon/script-mode.md:86
 msgid "$ cat script.mbtx | moon run -\n"
 msgstr "$ cat script.mbtx | moon run -\n"
 
-#: ../../toolchain/moon/script-mode.md:89
+#: ../../toolchain/moon/script-mode.md:90
 msgid "For short scripts, pass the `.mbtx` source directly with `-c`:"
 msgstr "对于简短脚本，可以使用 `-c` 直接传入 `.mbtx` 源码："
 
-#: ../../toolchain/moon/script-mode.md:91
+#: ../../toolchain/moon/script-mode.md:92
 msgid ""
 "$ moon run -c \"<script>\"\n"
 "$ moon run -c 'fn main { println(\"hello\") }'\n"
 msgstr ""
 
-#: ../../toolchain/moon/script-mode.md:96
+#: ../../toolchain/moon/script-mode.md:97
 msgid "You can also use a heredoc, a feature provided by the shell:"
 msgstr "你也可以使用 heredoc（由 shell 提供的一项功能）："
 
-#: ../../toolchain/moon/script-mode.md:98
+#: ../../toolchain/moon/script-mode.md:99
 msgid ""
 "$ moon run - <<EOF\n"
 "fn main {\n"
