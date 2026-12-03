@@ -1119,7 +1119,7 @@ msgstr "組み込み trait の導出"
 msgid "MoonBit can automatically derive implementations for some builtin traits:"
 msgstr "MoonBit は一部の組み込み trait について、実装を自動導出できます："
 
-#: ../../language/methods.md:385
+#: ../../language/methods.md:381
 msgid ""
 "#derive(Eq, Compare, Debug, Default)\n"
 "struct T {\n"
@@ -1129,7 +1129,7 @@ msgid ""
 "\n"
 "pub extend T with Eq::{not_equal, equal}\n"
 "\n"
-"pub extend T with Compare::{op_lt, op_le, op_ge, compare, op_gt}\n"
+"pub extend T with Compare::{compare, lt, le, gt, ge}\n"
 "\n"
 "pub extend T with Debug::{to_repr}\n"
 "\n"
