@@ -26,7 +26,7 @@ msgstr "`label_migration` 属性"
 msgid ""
 "The `#label_migration` attribute is used to help you safely evolve your "
 "API by warning users during the transition period."
-msgstr "`#label_migration` 属性用于帮助你安全地演进 API，在迁移期间给下游的用户警告。"
+msgstr "`#label_migration` 属性通过在过渡期间向用户发出警告，帮助你安全地演进 API。"
 
 #: ../../language/attributes/label_migration.md:6
 msgid "It has three following forms:"
@@ -42,7 +42,7 @@ msgid ""
 "parameter. You can use `fill=true` when you want to eventually make an "
 "optional parameter required. You can use `fill=false` when you want to "
 "eventually remove an optional parameter."
-msgstr "当你想重构一个可选参数时，可以设置`fill`。当 `fill=true` 时，这代表最终这个参数将变成必选的；当 `fill=false` 时，这代表最终这个参数会被移除。"
+msgstr "`fill` 参数用于重构可选参数。如果你想最终将一个可选参数改为必选，可以使用 `fill=true`；如果你想最终移除一个可选参数，可以使用 `fill=false`。"
 
 #: ../../language/attributes/label_migration.md:15
 #: ../../language/attributes/label_migration.md:30
@@ -72,7 +72,7 @@ msgid ""
 " is used positionally (without a label), the compiler reports a warning. "
 "This is useful when you want to change a positional parameter to a "
 "labelled parameter without breaking the downstream code."
-msgstr "当你希望带标签的参数可以在不提供标签的情况下使用时，可以设置 `allow_positional`。当参数按位置使用（没有标签）时，编译器会报告警告。这在你想要将位置参数更改为带标签参数，并且不破坏下游代码时非常有用。"
+msgstr "`allow_positional` 参数用于允许在不提供标签的情况下使用带标签的参数。当该参数按位置使用（不带标签）时，编译器会报告警告。如果你想将位置参数改为带标签的参数，同时不破坏下游代码，这会很有用。"
 
 #: ../../language/attributes/label_migration.md:32
 msgid ""
@@ -93,7 +93,7 @@ msgid ""
 "backward compatibility. If a warning message is provided, the compiler "
 "warns when using the alias; otherwise, the alias can be used without "
 "warnings."
-msgstr "`alias` 属性允许为带标签的参数提供替代名称。这在重命名参数以保持向后兼容性时很有用。如果提供了警告消息，编译器在使用别名时会发出警告；否则，可以在不发出警告的情况下使用别名。"
+msgstr "alias 参数允许为带标签的参数提供一个替代名称。重命名参数时，这有助于保持向后兼容。如果提供了警告信息，编译器会在使用该别名时发出警告；否则，使用该别名不会产生警告。"
 
 #: ../../language/attributes/label_migration.md:47
 msgid ""
