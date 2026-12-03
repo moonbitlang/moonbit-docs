@@ -43,10 +43,9 @@ async fn send_file(
     ..write_reader(file)
     .end_response()
   } else {
-    conn
-    ..send_response(404, "NotFound", extra_headers=text_headers)
-    ..write_string(missing_message)
-    .end_response()
+    conn.send_response(404, "NotFound", extra_headers=text_headers)
+    conn.text.write(missing_message)
+    conn.end_response()
   }
 }
 
@@ -93,16 +92,15 @@ async fn main {
           _ => 400
         }
         let reason = if code == 200 { "OK" } else { "BadRequest" }
-        conn
-        ..send_response(code, reason, extra_headers=json_headers)
-        ..write_string(response.to_json().stringify())
-        .end_response()
+        conn.send_response(code, reason, extra_headers=json_headers)
+        conn.text.write(response.to_json().stringify())
+        conn.end_response()
       }
-      _ =>
-        conn
-        ..send_response(404, "NotFound", extra_headers=text_headers)
-        ..write_string("Not Found")
-        .end_response()
+      _ => {
+        conn.send_response(404, "NotFound", extra_headers=text_headers)
+        conn.text.write("Not Found")
+        conn.end_response()
+      }
     }
   })
 }

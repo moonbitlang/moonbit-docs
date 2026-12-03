@@ -786,21 +786,15 @@ msgid ""
 "data. For example:"
 msgstr "`@buffer.T` を使うと、さまざまな種類のデータを書き込んで bytes を構築できます。例えば："
 
-#: ../../language/fundamentals.md:270
+#: ../../language/fundamentals.md:281
 msgid ""
 "test \"buffer 1\" {\n"
 "  let buf : @buffer.Buffer = Buffer()\n"
-"  buf.write_bytes(b\"Hello\")\n"
+"  buf.write_bytesview(b\"Hello\")\n"
 "  buf.write_byte(b'!')\n"
 "  assert_eq(buf.contents(), b\"Hello!\")\n"
 "}\n"
 msgstr ""
-"test \"buffer 1\" {\n"
-"  let buf : @buffer.Buffer = @buffer.new()\n"
-"  buf.write_bytes(b\"Hello\")\n"
-"  buf.write_byte(b'!')\n"
-"  assert_eq(buf.contents(), b\"Hello!\")\n"
-"}\n"
 
 #: ../../language/fundamentals.md:278
 msgid ""

@@ -695,11 +695,11 @@ msgid ""
 "data. For example:"
 msgstr "你可以通过向`@buffer.T`写入不同类型的数据来构造一个`Bytes`。例如："
 
-#: ../../language/fundamentals.md:270
+#: ../../language/fundamentals.md:281
 msgid ""
 "test \"buffer 1\" {\n"
 "  let buf : @buffer.Buffer = Buffer()\n"
-"  buf.write_bytes(b\"Hello\")\n"
+"  buf.write_bytesview(b\"Hello\")\n"
 "  buf.write_byte(b'!')\n"
 "  assert_eq(buf.contents(), b\"Hello!\")\n"
 "}\n"

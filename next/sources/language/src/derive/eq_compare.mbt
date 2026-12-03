@@ -7,7 +7,7 @@ struct DeriveEqCompare {
 
 pub extend DeriveEqCompare with Eq::{not_equal, equal}
 
-pub extend DeriveEqCompare with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend DeriveEqCompare with Compare::{compare, lt, le, gt, ge}
 
 test "derive eq_compare struct" {
   let p1 = DeriveEqCompare::{ x: 1, y: 2 }
@@ -45,7 +45,7 @@ enum DeriveEqCompareEnum {
 
 pub extend DeriveEqCompareEnum with Eq::{not_equal, equal}
 
-pub extend DeriveEqCompareEnum with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend DeriveEqCompareEnum with Compare::{compare, lt, le, gt, ge}
 
 test "derive eq_compare enum" {
   let p1 = DeriveEqCompareEnum::Case1(42)

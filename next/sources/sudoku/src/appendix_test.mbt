@@ -9,12 +9,12 @@ type Squares = @sorted_set.SortedSet[String]
 
 ///|
 fn cross(x : String, y : String, pred : (String) -> Bool) -> Squares {
-  let mut result = @sorted_set.new()
+  let mut result = Squares::empty()
   for chx in x {
     for chy in y {
       let res = chx.to_string() + chy.to_string()
       if pred(res) {
-        result = result.add(res)
+        result = result.insert(res)
       }
     }
   }
@@ -44,7 +44,7 @@ fn unit_of(square : String) -> Squares {
 
 ///|
 let units : Grid[Squares] = {
-  let table = Grid::new(@sorted_set.new())
+  let table = Grid::new(Squares::empty())
   for square in squares {
     table[square] = unit_of(square)
   }
@@ -73,7 +73,7 @@ fn is_peer(this : String, other : String) -> Bool {
 
 ///|
 let peers : Grid[Squares] = {
-  let table = Grid::new(@sorted_set.new())
+  let table = Grid::new(Squares::empty())
   for square in squares {
     table[square] = squares.filter(fn(sq) { is_peer(sq, square) })
   }
