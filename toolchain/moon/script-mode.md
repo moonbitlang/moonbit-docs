@@ -53,12 +53,6 @@ async fn main {
 
 Run this example with `moon run --target native async.mbtx`.
 
-#### NOTE
-Running this script currently reports an experimental-package warning.
-Unlike `moon.pkg`, script frontmatter does not support the
-`options("allow-experimental-packages": true)` opt-in. The warning does not
-prevent the script from running.
-
 For third-party dependencies, import paths can optionally include a version
 `@version` after the module name, in the form `author/module@version/package`.
 All imported packages from the same module must use the same version.

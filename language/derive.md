@@ -30,7 +30,7 @@ struct DeriveEqCompare {
 
 pub extend DeriveEqCompare with Eq::{not_equal, equal}
 
-pub extend DeriveEqCompare with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend DeriveEqCompare with Compare::{compare, lt, le, gt, ge}
 
 test "derive eq_compare struct" {
   let p1 = DeriveEqCompare::{ x: 1, y: 2 }
@@ -68,7 +68,7 @@ enum DeriveEqCompareEnum {
 
 pub extend DeriveEqCompareEnum with Eq::{not_equal, equal}
 
-pub extend DeriveEqCompareEnum with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend DeriveEqCompareEnum with Compare::{compare, lt, le, gt, ge}
 
 test "derive eq_compare enum" {
   let p1 = DeriveEqCompareEnum::Case1(42)
@@ -216,10 +216,10 @@ pub extend DeriveHash with Eq::{not_equal, equal}
 
 test "derive hash struct" {
   let hs = @hashset.HashSet([])
-  hs.add(DeriveHash::{ x: 123, y: None })
-  hs.add(DeriveHash::{ x: 123, y: None })
+  hs.insert(DeriveHash::{ x: 123, y: None })
+  hs.insert(DeriveHash::{ x: 123, y: None })
   @test.assert_eq(hs.length(), 1)
-  hs.add(DeriveHash::{ x: 123, y: Some("456") })
+  hs.insert(DeriveHash::{ x: 123, y: Some("456") })
   @test.assert_eq(hs.length(), 2)
 }
 ```
