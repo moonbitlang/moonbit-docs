@@ -40,27 +40,30 @@ msgstr ""
 "提升为错误。该前缀仅为兼容性而保留，新配置不应再使用。"
 
 #: ../../language/error_codes/E3022.md:11
+msgid "Newer versions of Moon ignore `alert-list` and issue a migration warning."
+msgstr "新版 Moon 会忽略 `alert-list`，并提示迁移到新设置。"
+
+#: ../../language/error_codes/E3022.md:13
 msgid "Erroneous example"
 msgstr "错误示例"
 
-#: ../../language/error_codes/E3022.md:13
+#: ../../language/error_codes/E3022.md:15
 msgid ""
 "options(\n"
 "  \"alert-list\": \"1\",\n"
 ")\n"
 msgstr ""
 
-#: ../../language/error_codes/E3022.md:17
+#: ../../language/error_codes/E3022.md:19
 msgid "Suggestion"
 msgstr "建议"
 
-#: ../../language/error_codes/E3022.md:19
-msgid "Use a valid alert-list entry:"
-msgstr "使用有效的 alert-list 条目："
-
 #: ../../language/error_codes/E3022.md:21
 msgid ""
-"options(\n"
-"  \"alert-list\": \"-unsafe\",\n"
-")\n"
+"Use the `warnings` setting with the prefix `alert_`. For example, disable"
+" the `unsafe` alert with:"
+msgstr "在 `warnings` 设置中给 alert 名称加上 `alert_` 前缀。例如，可以这样禁用 `unsafe` alert："
+
+#: ../../language/error_codes/E3022.md:24
+msgid "warnings = \"-alert_unsafe\"\n"
 msgstr ""
