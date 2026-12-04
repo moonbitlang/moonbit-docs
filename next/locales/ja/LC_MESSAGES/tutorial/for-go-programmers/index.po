@@ -1356,8 +1356,8 @@ msgid "There are a few requirements for a method of type `T` to be object-safe:"
 msgstr ""
 
 #: ../../tutorial/for-go-programmers/index.md:904
-msgid "`self : T` should be the first parameter of the method;"
-msgstr ""
+msgid "The first parameter must have type `Self`."
+msgstr "最初のパラメータの型は `Self` でなければなりません。"
 
 #: ../../tutorial/for-go-programmers/index.md:905
 msgid "Any other parameter of the method should not have the type `T`."
@@ -1366,9 +1366,9 @@ msgstr ""
 #: ../../tutorial/for-go-programmers/index.md:907
 msgid ""
 "For example, in the above `Name` trait, the `name()` method is not "
-"object-safe because it does not have a `self` parameter, and thus `Name` "
-"cannot be used in the hypothetical `&Name` trait object."
-msgstr ""
+"object-safe because it does not take a receiver, and thus `Name` cannot "
+"be used in the hypothetical `&Name` trait object."
+msgstr "例えば、上記の `Name` トレイトの `name()` メソッドはレシーバーを受け取らないため、オブジェクト安全ではありません。そのため、`Name` を仮の `&Name` トレイトオブジェクトとして使用することはできません。"
 
 #: ../../tutorial/for-go-programmers/index.md:910
 msgid "Trait Extensions"

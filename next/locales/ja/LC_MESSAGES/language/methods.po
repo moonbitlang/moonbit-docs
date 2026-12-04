@@ -41,19 +41,14 @@ msgstr ""
 " を付けます。例えば `fn SelfTypeName::method_name(...)` のように書き、そのメソッドは "
 "`SelfTypeName` に属します。メソッド宣言のシグネチャ内では、`Self` を使って `SelfTypeName` を参照できます。"
 
-#: ../../language/methods.md:10
+#: ../../language/methods.md:9
 msgid ""
-"Currently, there is a shorthand syntax for defining methods. When the "
-"name of the first parameter is `self`, a function declaration will be "
-"considered a method for the type of `self`. This syntax may be deprecated"
-" in the future, and we do not recommend using it in new code."
-msgstr ""
-"現在は、メソッドを定義するための省略構文もあります。最初の引数名が `self` の場合、その関数宣言は `self` "
-"の型に対するメソッドとして扱われます。この構文は将来的に非推奨になる可能性があるため、新しいコードでは使わないことを推奨します。"
-
-#: ../../language/methods.md:14
-msgid "fn method_name(self : SelfType) -> Unit { ... }"
-msgstr "fn method_name(self : SelfType) -> Unit { ... }"
+"The receiver parameter can have any name, including `self`. An "
+"unqualified declaration such as `fn value(self : Slot) -> Int32` defines "
+"a top-level function called as `value(slot)`. To keep calling an existing"
+" method as `slot.value()`, declare it as `fn Slot::value(self : Slot) -> "
+"Int32`."
+msgstr "レシーバーのパラメータ名は、`self` を含め任意の名前にできます。`fn value(self : Slot) -> Int32` のように型名で修飾しない宣言は、`value(slot)` として呼び出すトップレベル関数を定義します。既存のメソッドを引き続き `slot.value()` として呼び出すには、`fn Slot::value(self : Slot) -> Int32` と宣言してください。"
 
 #: ../../language/methods.md:20
 msgid ""
