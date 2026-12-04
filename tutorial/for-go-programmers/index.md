@@ -715,7 +715,7 @@ fn categorize_array(array : Array[Int32]) -> String {
   }
 }
 
-fn is_palindrome(s : @string.View) -> Bool {
+fn is_palindrome(s : StringView) -> Bool {
   match s {
     [] | [_] => true
     // `a` and `b` capture the first and last characters of the view, and
