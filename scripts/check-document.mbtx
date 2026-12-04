@@ -1,0 +1,56 @@
+----
+import {
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/process",
+  "moonbitlang/core/env",
+}
+----
+
+///|
+async fn check_document(name : String, dir : String) -> Bool {
+  let args = match name {
+    "single-file" => ["README.mbt.md"]
+    "async" | "cli-quickstart" => ["--deny-warn", "--target", "native"]
+    _ => ["--deny-warn", "--target", "all"]
+  }
+  for action in ["check", "test"] {
+    let result = @process.run("moon", [action, ..args], cwd=dir) catch {
+      e => {
+        println(e)
+        return false
+      }
+    }
+    if result.exit_code != 0 {
+      return false
+    }
+  }
+  true
+}
+
+///|
+fn main {
+  let sources = "next/sources"
+  let failed = []
+  for name in @fs.readdir(sources, include_hidden=false, sort=true) {
+    // Error-code examples have their own checker and script mode uses scrut.
+    if name is ("target" | "error_codes" | "script-mode") {
+      continue
+    }
+    let dir = sources + "/" + name
+    if @fs.kind(dir, follow_symlink=true) is Directory {
+      println("Processing " + dir)
+      if check_document(name, dir) {
+        println("OK: " + name)
+      } else {
+        println("FAIL: " + name)
+        failed.push(name)
+      }
+    }
+  }
+  if failed.is_empty() {
+    println("\nAll examples passed!")
+  } else {
+    println("\nFailed: " + failed.join(", "))
+    @env.exit(1)
+  }
+}

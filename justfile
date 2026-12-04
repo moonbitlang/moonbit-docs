@@ -40,15 +40,15 @@ i18n locale="zh_CN":
 
 # Check runnable MoonBit examples used by docs.
 check-docs:
-    uv run python scripts/check-document.py
+    moonx scripts/check-document.mbtx
 
 # Check all error-code examples.
 check-errors:
-    uv run python next/check_error_docs.py all
+    moonx next/check_error_docs.mbtx all
 
 # Check one error-code example, for example: just check-error 0001
 check-error code:
-    uv run python next/check_error_docs.py {{code}}
+    moonx next/check_error_docs.mbtx {{code}}
 
 # Install interactive tour dependencies.
 tour-install:

@@ -1,0 +1,296 @@
+----
+import {
+  "moonbitlang/core/argparse",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/process",
+  "moonbitlang/core/env",
+  "moonbitlang/core/path",
+}
+----
+
+///|
+fn skipped(code : String) -> Bool {
+  match code {
+    // Current toolchains no longer emit these diagnostics from source.
+    "0016"
+    | "0027"
+    | "0030"
+    | "0034"
+    | "0045"
+    | "0047"
+    | "0076"
+    | "0077"
+    | "0079"
+    | "4054"
+    | "4066"
+    | "4215" => true
+    // E0033 requires an extremely long source segment.
+    "0033" => true
+    // Current infix operator traits cannot express E4120's raising operator.
+    "4120" => true
+    // Internal diagnostics and legacy or malformed package configuration.
+    "1000" | "1001" | "3017" | "4047" | "4048" | "4049" | "4192" | "4212" =>
+      true
+    _ => false
+  }
+}
+
+///|
+enum Example {
+  Missing
+  Project
+  Script
+}
+
+///|
+async fn example_kind(dir : String) -> Example {
+  if @fs.exists(dir + "/main.mbtx") {
+    Script
+  } else if @fs.exists(dir + "/moon.mod") || @fs.exists(dir + "/moon.mod.json") {
+    Project
+  } else {
+    Missing
+  }
+}
+
+///|
+enum Expectation {
+  Clean
+  Warning(String)
+  ErrorCode(String)
+}
+
+///|
+fn Expectation::describe(self : Expectation) -> String {
+  match self {
+    Clean => "a successful check with no diagnostics"
+    Warning(code) => "only E\{code} (warning or error)"
+    ErrorCode(code) => "a failed check with E\{code}"
+  }
+}
+
+///|
+fn Expectation::accepts(
+  self : Expectation,
+  status : Int32,
+  output : String,
+) -> Bool {
+  let numbered = re"(?:Warning|Error): \[([0-9]{4})\]"
+  match self {
+    Clean => status == 0 && numbered.execute(output) is None
+    Warning(expected) => {
+      // Warnings may be promoted to errors, but no other code is expected.
+      let codes = numbered.find(output).map(m => m.group(1).unwrap()).collect()
+      !codes.is_empty() && codes.all(code => code == expected)
+    }
+    // Error recovery may emit additional diagnostics.
+    ErrorCode(expected) =>
+      status != 0 && output.contains("Error: [\{expected}]")
+  }
+}
+
+///|
+async fn check_example(
+  root : String,
+  example : String,
+  kind : Example,
+  expected : Expectation,
+) -> Bool {
+  let args = match kind {
+    Missing => return true
+    Project => ["check"]
+    Script => ["check", "main.mbtx"]
+  }
+  let dir = root + "/" + example
+  let rerun = "$ moon -C " + example + " " + args.join(" ")
+  try {
+    if kind is Project {
+      ignore(@process.run("moon", ["clean"], cwd=dir))
+    }
+    let result = @process.run(
+      "moon",
+      args,
+      cwd=dir,
+      extra_env={ "NO_COLOR": "1" },
+      stdout=Collect,
+      stderr=DuplicateStdout,
+    )
+    let output = result.stdout_text()
+    if expected.accepts(result.exit_code, output) {
+      return true
+    }
+    println(rerun)
+    println(
+      "Expected \{expected.describe()}. Exit status: \{result.exit_code}.",
+    )
+    println(
+      if output.trim_end().is_empty() {
+        "(no compiler output)"
+      } else {
+        output.trim_end().to_owned()
+      },
+    )
+  } catch {
+    e => {
+      println(rerun)
+      println(e)
+    }
+  }
+  false
+}
+
+///|
+fn print_codes(label : String, codes : Array[String]) -> Unit {
+  if !codes.is_empty() {
+    println(label + ": " + codes.join(", "))
+  }
+}
+
+///|
+/// moonx builds the program beside its source. Locate the checkout even when
+/// invoked with an absolute script path from another working directory.
+async fn repo_root() -> String {
+  for dir = @path.Path(@env.args()[0]).dirname() {
+    if @fs.exists(dir.to_string() + "/next/check_error_docs.mbtx") {
+      return dir.to_string()
+    }
+    let parent = dir.dirname()
+    if parent == dir {
+      break
+    }
+    continue parent
+  }
+  // Some runners use a shared build directory. CI and just run from the root.
+  if @fs.exists("next/check_error_docs.mbtx") {
+    return "."
+  }
+  fail("Could not locate next/check_error_docs.mbtx in the docs checkout")
+}
+
+///|
+async fn all_codes(root : String) -> Array[String] {
+  let dir = root + "/next/language/error_codes"
+  let codes = []
+  for name in @fs.readdir(dir, sort=true) {
+    if name =~ (re"^E" + (re"[0-9]{4}" as code) + re"\.md$") &&
+      @fs.kind(dir + "/" + name, follow_symlink=true) is Regular {
+      codes.push(code.to_owned())
+    }
+  }
+  codes
+}
+
+///|
+fn main {
+  let cmd = @argparse.Command(
+    "check_error_docs.mbtx",
+    about="Check error code documentation",
+    positionals=[
+      PositionArg(
+        "target",
+        about="An error code (such as 0001) or all",
+        num_args=@argparse.ValueRange::single(),
+      ),
+    ],
+    flags=[
+      FlagArg(
+        "require-examples",
+        about="Fail when a non-skipped code lacks a monitored example",
+      ),
+    ],
+  )
+  let args = match cmd.parse_outcome(argv=@env.args()[1:]) {
+    Parsed(args) => args
+    Help(text) | Version(text) => {
+      println(text)
+      return
+    }
+    Failed(error) => {
+      println(error)
+      @env.exit(2)
+    }
+  }
+  let target = args.values["target"][0]
+  let strict = args.flags.get("require-examples").unwrap_or(false)
+  let all = target == "all"
+  if !all && !(target =~ re"^[0-9]+$") {
+    println("Error: Invalid error code format, should be like 0001")
+    @env.exit(1)
+  }
+  let root = repo_root()
+  let codes = if all { all_codes(root) } else { [target] }
+  if codes.is_empty() {
+    println("No error codes found")
+    @env.exit(1)
+  }
+  let failed = []
+  let partial = []
+  let missing = []
+  let skipped_codes = []
+  let incomplete = []
+  for code in codes {
+    if skipped(code) {
+      skipped_codes.push(code)
+      continue
+    }
+    let base = "next/sources/error_codes/" + code
+    let broken = base + "_error"
+    let fixed = base + "_fixed"
+    let bad_kind = example_kind(root + "/" + broken)
+    let good_kind = example_kind(root + "/" + fixed)
+    match (bad_kind, good_kind) {
+      (Missing, Missing) => {
+        missing.push(code)
+        incomplete.push(code)
+        continue
+      }
+      (Missing, _) | (_, Missing) => {
+        partial.push(code)
+        incomplete.push(code)
+        if !all && strict {
+          continue
+        }
+      }
+      _ => ()
+    }
+    // E0071's implicit core import example now reports E4037.
+    let diagnostic = if code == "0071" {
+      "4037"
+    } else {
+      code.pad_start(4, '0')
+    }
+    let expected = if diagnostic.length() == 4 && diagnostic < "3000" {
+      Warning(diagnostic)
+    } else {
+      ErrorCode(diagnostic)
+    }
+    let error_ok = check_example(root, broken, bad_kind, expected)
+    let fixed_ok = check_example(root, fixed, good_kind, Clean)
+    if !error_ok || !fixed_ok {
+      failed.push(code)
+    }
+  }
+  if all {
+    print_codes("FAILED", failed)
+    let total = codes.length()
+    println(
+      "Results: \{total - failed.length()} passed, \{failed.length()} failed, \{total} total",
+    )
+    let full = total - incomplete.length() - skipped_codes.length()
+    println(
+      "Coverage: \{full} full, \{partial.length()} partial, \{missing.length()} missing, \{skipped_codes.length()} skipped, \{total} total",
+    )
+    print_codes("PARTIAL", partial)
+    print_codes("MISSING", missing)
+    print_codes("SKIPPED", skipped_codes)
+  } else if !strict || incomplete.is_empty() {
+    let status = if failed.is_empty() { "PASS" } else { "FAIL" }
+    println("\{status}: \{target}")
+  }
+  if strict {
+    print_codes("INCOMPLETE", incomplete)
+  }
+  if !failed.is_empty() || (strict && !incomplete.is_empty()) {
+    @env.exit(1)
+  }
+}
