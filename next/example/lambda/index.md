@@ -70,7 +70,7 @@ A common solution to the variable capture problem when writing interpreters is t
 
 ```moonbit
 // (λx.E) T => E.subst(x, T)
-fn subst(self : Term, var : String, term : Term) -> Term {
+fn Term::subst(self : Term, var : String, term : Term) -> Term {
   let freeVars : Set[String] = term.get_free_vars()
   match self {
     Abs(variable, body) => {
@@ -130,7 +130,7 @@ Readers familiar with Rust should find this familiar.
 
 <!-- MANUAL CHECK -->
 ```moonbit
-fn bruijn(self : Term) -> Result[TermDBI, String]
+fn Term::bruijn(self : Term) -> Result[TermDBI, String]
 ```
 
 We take a clumsy approach to save variable names and their associated nesting depth. First, we define the `Index` type:
