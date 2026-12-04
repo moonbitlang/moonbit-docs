@@ -86,7 +86,6 @@ monaco.editor.create(editorContainer, {
   scrollbar: {
     alwaysConsumeMouseWheel: false,
   },
-  fontFamily: "monospace",
   theme: util.getTheme() === "light" ? "light-plus" : "dark-plus",
 });
 
