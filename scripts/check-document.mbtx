@@ -36,13 +36,13 @@ fn main {
     if name is ("target" | "error_codes" | "script-mode") {
       continue
     }
-    let dir = sources + "/" + name
+    let dir = "\{sources}/\{name}"
     if @fs.kind(dir, follow_symlink=true) is Directory {
-      println("Processing " + dir)
+      println("Processing \{dir}")
       if check_document(name, dir) {
-        println("OK: " + name)
+        println("OK: \{name}")
       } else {
-        println("FAIL: " + name)
+        println("FAIL: \{name}")
         failed.push(name)
       }
     }
@@ -50,7 +50,7 @@ fn main {
   if failed.is_empty() {
     println("\nAll examples passed!")
   } else {
-    println("\nFailed: " + failed.join(", "))
+    println("\nFailed: \{failed.join(", ")}")
     @env.exit(1)
   }
 }
