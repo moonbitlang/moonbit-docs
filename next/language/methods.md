@@ -6,16 +6,9 @@ MoonBit supports methods in a different way from traditional object-oriented lan
 To define a method, prepend `SelfTypeName::` in front of the function name, such as `fn SelfTypeName::method_name(...)`, and the method belongs to `SelfTypeName`.
 Within the signature of the method declaration, you can use `Self` to refer to `SelfTypeName`.
 
-``````{warning}
-Currently, there is a shorthand syntax for defining methods.
-When the name of the first parameter is `self`, a function declaration will be considered a method for the type of `self`.
-This syntax may be deprecated in the future, and we do not recommend using it in new code.
-
-```{code-block} moonbit
-:class: top-level
-fn method_name(self : SelfType) -> Unit { ... }
-```
-``````
+The receiver parameter can have any name, including `self`.
+An unqualified declaration such as `fn value(self : Slot) -> Int32` defines a top-level function called as `value(slot)`.
+To keep calling an existing method as `slot.value()`, declare it as `fn Slot::value(self : Slot) -> Int32`.
 
 ```{literalinclude} /sources/language/src/method2/top.mbt
 :language: moonbit
