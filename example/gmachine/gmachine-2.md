@@ -188,8 +188,8 @@ From this step, we can finally perform basic integer operations such as arithmet
 
 At first glance, implementing these instructions seems simple. Take `Add` as an example: just pop two top addresses from the stack, retrieve the corresponding numbers from memory, perform the operation, and push the result address back onto the stack.
 
-```rust
-fn add(self : GState) -> Unit {
+```moonbit
+fn GState::add(self : GState) -> Unit {
   let (a1, a2) = self.pop2() // Pop two top addresses
   match (self.heap[a1], self.heap[a2]) {
     (NNum(n1), NNum(n2)) => {
