@@ -312,7 +312,6 @@ This page lists all error codes produced by the MoonBit compiler.
 * [E4222](https://docs.moonbitlang.com/en/latest/language/error_codes/E4222.html)
 * [E4224](https://docs.moonbitlang.com/en/latest/language/error_codes/E4224.html)
 * [E4225](https://docs.moonbitlang.com/en/latest/language/error_codes/E4225.html)
-* [E4226](https://docs.moonbitlang.com/en/latest/language/error_codes/E4226.html)
 * [E4227](https://docs.moonbitlang.com/en/latest/language/error_codes/E4227.html)
 * [E4228](https://docs.moonbitlang.com/en/latest/language/error_codes/E4228.html)
 * [E4229](https://docs.moonbitlang.com/en/latest/language/error_codes/E4229.html)

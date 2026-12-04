@@ -5,5 +5,5 @@ This branch contains the automatically generated markdown files from the Sphinx 
 **Do not edit files in this branch directly** - they will be overwritten on the next build.
 
 Source: https://github.com/moonbitlang/moonbit-docs
-Built from commit: 34263931076f09002ad34f63478c441ad829316e
+Built from commit: 919ffdc9a6be69102cfb9f478b9dc4a0784dcfb2
 Built at: $(date -u +"%Y-%m-%d %H:%M:%S UTC")
