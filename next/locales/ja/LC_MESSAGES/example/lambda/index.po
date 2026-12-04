@@ -195,7 +195,7 @@ msgstr ""
 #: ../../example/lambda/index.md:71
 msgid ""
 "// (λx.E) T => E.subst(x, T)\n"
-"fn subst(self : Term, var : String, term : Term) -> Term {\n"
+"fn Term::subst(self : Term, var : String, term : Term) -> Term {\n"
 "  let freeVars : Set[String] = term.get_free_vars()\n"
 "  match self {\n"
 "    Abs(variable, body) => {\n"
@@ -303,7 +303,7 @@ msgid "Readers familiar with Rust should find this familiar."
 msgstr ""
 
 #: ../../example/lambda/index.md:132
-msgid "fn bruijn(self : Term) -> Result[TermDBI, String]\n"
+msgid "fn Term::bruijn(self : Term) -> Result[TermDBI, String]\n"
 msgstr ""
 
 #: ../../example/lambda/index.md:136

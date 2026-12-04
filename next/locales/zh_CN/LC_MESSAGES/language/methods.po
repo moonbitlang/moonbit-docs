@@ -40,19 +40,14 @@ msgstr ""
 "`SelfTypeName::` 前缀，例如 `fn SelfTypeName::method_name(...)`，这样方法就属于 "
 "`SelfTypeName`。在方法的签名内，可以用 `Self` 来指代 `SelfTypeName`。"
 
-#: ../../language/methods.md:10
+#: ../../language/methods.md:9
 msgid ""
-"Currently, there is a shorthand syntax for defining methods. When the "
-"name of the first parameter is `self`, a function declaration will be "
-"considered a method for the type of `self`. This syntax may be deprecated"
-" in the future, and we do not recommend using it in new code."
-msgstr ""
-"目前，MoonBit 支持一种定义方法的简短语法。当某个函数定义的第一个参数的名字是 `self` 时，它会被视作 `self` "
-"的类型上的方法定义。这一语法在未来可能会被废弃，我们不鼓励在新代码中使用这一写法。"
-
-#: ../../language/methods.md:14
-msgid "fn method_name(self : SelfType) -> Unit { ... }"
-msgstr ""
+"The receiver parameter can have any name, including `self`. An "
+"unqualified declaration such as `fn value(self : Slot) -> Int32` defines "
+"a top-level function called as `value(slot)`. To keep calling an existing"
+" method as `slot.value()`, declare it as `fn Slot::value(self : Slot) -> "
+"Int32`."
+msgstr "接收者参数可以使用任意名称，包括 `self`。`fn value(self : Slot) -> Int32` 这样没有类型名前缀的声明定义的是顶层函数，调用方式为 `value(slot)`。要继续通过 `slot.value()` 调用已有方法，应将其声明为 `fn Slot::value(self : Slot) -> Int32`。"
 
 #: ../../language/methods.md:20
 msgid ""
