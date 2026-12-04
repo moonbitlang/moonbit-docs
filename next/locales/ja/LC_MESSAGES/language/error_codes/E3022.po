@@ -42,27 +42,30 @@ msgstr ""
 "新しい設定では使用しないでください。"
 
 #: ../../language/error_codes/E3022.md:11
+msgid "Newer versions of Moon ignore `alert-list` and issue a migration warning."
+msgstr "新しいバージョンの Moon は `alert-list` を無視し、新しい設定への移行を促す警告を出します。"
+
+#: ../../language/error_codes/E3022.md:13
 msgid "Erroneous example"
 msgstr ""
 
-#: ../../language/error_codes/E3022.md:13
+#: ../../language/error_codes/E3022.md:15
 msgid ""
 "options(\n"
 "  \"alert-list\": \"1\",\n"
 ")\n"
 msgstr ""
 
-#: ../../language/error_codes/E3022.md:17
-msgid "Suggestion"
-msgstr ""
-
 #: ../../language/error_codes/E3022.md:19
-msgid "Use a valid alert-list entry:"
+msgid "Suggestion"
 msgstr ""
 
 #: ../../language/error_codes/E3022.md:21
 msgid ""
-"options(\n"
-"  \"alert-list\": \"-unsafe\",\n"
-")\n"
+"Use the `warnings` setting with the prefix `alert_`. For example, disable"
+" the `unsafe` alert with:"
+msgstr "`warnings` 設定では、アラート名に `alert_` を付けます。たとえば、`unsafe` アラートは次のように無効にします。"
+
+#: ../../language/error_codes/E3022.md:24
+msgid "warnings = \"-alert_unsafe\"\n"
 msgstr ""

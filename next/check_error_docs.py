@@ -124,6 +124,13 @@ def run_moon_test(file_path, error_code=None):
         code = error_code.zfill(4)
         passed = bool(codes) and all(actual == code for actual in codes)
         expected = f'only E{code} (warning or error)'
+    elif error_code == '3022' and result.returncode == 0:
+        # Newer Moon versions ignore the legacy manifest option and warn directly.
+        passed = not codes and re.search(
+            r'^Warning: `alert-list` in .+ is no longer supported by Moon\.',
+            output, re.MULTILINE,
+        ) is not None
+        expected = 'a warning that alert-list is no longer supported'
     else:
         # Error recovery may emit additional diagnostics.
         code = error_code.zfill(4)
