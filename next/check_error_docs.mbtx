@@ -44,9 +44,9 @@ enum Example {
 
 ///|
 async fn example_kind(dir : String) -> Example {
-  if @fs.exists(dir + "/main.mbtx") {
+  if @fs.exists("\{dir}/main.mbtx") {
     Script
-  } else if @fs.exists(dir + "/moon.mod") || @fs.exists(dir + "/moon.mod.json") {
+  } else if @fs.exists("\{dir}/moon.mod") || @fs.exists("\{dir}/moon.mod.json") {
     Project
   } else {
     Missing
@@ -101,8 +101,8 @@ async fn check_example(
     Project => ["check"]
     Script => ["check", "main.mbtx"]
   }
-  let dir = root + "/" + example
-  let rerun = "$ moon -C " + example + " " + args.join(" ")
+  let dir = "\{root}/\{example}"
+  let rerun = "$ moon -C \{example} \{args.join(" ")}"
   try {
     if kind is Project {
       ignore(@process.run("moon", ["clean"], cwd=dir))
@@ -142,7 +142,7 @@ async fn check_example(
 ///|
 fn print_codes(label : String, codes : Array[String]) -> Unit {
   if !codes.is_empty() {
-    println(label + ": " + codes.join(", "))
+    println("\{label}: \{codes.join(", ")}")
   }
 }
 
@@ -151,7 +151,7 @@ fn print_codes(label : String, codes : Array[String]) -> Unit {
 /// invoked with an absolute script path from another working directory.
 async fn repo_root() -> String {
   for dir = @path.Path(@env.args()[0]).dirname() {
-    if @fs.exists(dir.to_string() + "/next/check_error_docs.mbtx") {
+    if @fs.exists("\{dir}/next/check_error_docs.mbtx") {
       return dir.to_string()
     }
     let parent = dir.dirname()
@@ -169,11 +169,11 @@ async fn repo_root() -> String {
 
 ///|
 async fn all_codes(root : String) -> Array[String] {
-  let dir = root + "/next/language/error_codes"
+  let dir = "\{root}/next/language/error_codes"
   let codes = []
   for name in @fs.readdir(dir, sort=true) {
     if name =~ (re"^E" + (re"[0-9]{4}" as code) + re"\.md$") &&
-      @fs.kind(dir + "/" + name, follow_symlink=true) is Regular {
+      @fs.kind("\{dir}/\{name}", follow_symlink=true) is Regular {
       codes.push(code.to_owned())
     }
   }
@@ -199,13 +199,8 @@ fn main {
       ),
     ],
   )
-  let args = match cmd.parse_outcome(argv=@env.args()[1:]) {
-    Parsed(args) => args
-    Help(text) | Version(text) => {
-      println(text)
-      return
-    }
-    Failed(error) => {
+  let args = @argparse.parse(cmd) catch {
+    error => {
       println(error)
       @env.exit(2)
     }
@@ -233,11 +228,11 @@ fn main {
       skipped_codes.push(code)
       continue
     }
-    let base = "next/sources/error_codes/" + code
-    let broken = base + "_error"
-    let fixed = base + "_fixed"
-    let bad_kind = example_kind(root + "/" + broken)
-    let good_kind = example_kind(root + "/" + fixed)
+    let base = "next/sources/error_codes/\{code}"
+    let broken = "\{base}_error"
+    let fixed = "\{base}_fixed"
+    let bad_kind = example_kind("\{root}/\{broken}")
+    let good_kind = example_kind("\{root}/\{fixed}")
     match (bad_kind, good_kind) {
       (Missing, Missing) => {
         missing.push(code)
