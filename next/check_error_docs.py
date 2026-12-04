@@ -91,45 +91,50 @@ def has_error_code(output, error_code):
 
 
 def run_moon_test(file_path, error_code=None):
-    """Execute moon check command and return results"""
+    """Run moon check and show the compiler output if the example fails."""
+    path = Path(file_path)
+    is_script = (path / 'main.mbtx').exists()
+    if not is_script and not is_moon_project(path):
+        return True
+    args = ['check', 'main.mbtx'] if is_script else ['check']
+    example = path.relative_to(BASE_DIR.parent).as_posix()
+    rerun = f'$ moon -C {example} {" ".join(args)}'
     try:
-        is_script = (Path(file_path) / 'main.mbtx').exists()
-        if not is_script and not is_moon_project(Path(file_path)):
-            return True
         if not is_script:
             subprocess.run(['moon', 'clean'], cwd=file_path)
         result = subprocess.run(
-            ['moon', 'check', 'main.mbtx'] if is_script else ['moon', 'check'],
-            capture_output=True,
+            ['moon', *args],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
             text=True,
             env={**os.environ, 'NO_COLOR': '1'},
             cwd=file_path,
         )
-
-        output = result.stdout + result.stderr
-        codes = diagnostic_codes(output)
-
-        if error_code:
-            error_code_padded = error_code.zfill(4)
-            has_only_expected = codes and all(
-                code == error_code_padded for code in codes)
-            if int(error_code) < 3000:
-                # Expect warning or error
-                has_expected = has_only_expected
-            else:
-                # Expect error - command should fail. Error recovery can report
-                # cascading diagnostics, so only warning-code examples are
-                # strict about emitting no other diagnostic codes.
-                has_expected = result.returncode != 0 and \
-                    has_error_code(output, error_code_padded)
-        else:
-            # Expect no warnings or errors
-            has_expected = not codes and result.returncode == 0
-
-        return has_expected
-
-    except Exception:
+    except OSError as exc:
+        print(rerun)
+        print(exc)
         return False
+
+    output = result.stdout
+    codes = diagnostic_codes(output)
+    if not error_code:
+        passed = result.returncode == 0 and not codes
+        expected = 'a successful check with no diagnostics'
+    elif int(error_code) < 3000:
+        code = error_code.zfill(4)
+        passed = bool(codes) and all(actual == code for actual in codes)
+        expected = f'only E{code} (warning or error)'
+    else:
+        # Error recovery may emit additional diagnostics.
+        code = error_code.zfill(4)
+        passed = result.returncode != 0 and has_error_code(output, code)
+        expected = f'a failed check with E{code}'
+
+    if not passed:
+        print(rerun)
+        print(f'Expected {expected}. Exit status: {result.returncode}.')
+        print(output.rstrip() or '(no compiler output)')
+    return passed
 
 
 def check_error_code(error_code):
