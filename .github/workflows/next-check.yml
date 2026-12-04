@@ -53,6 +53,9 @@ jobs:
       - name: moon check and test
         run: moonx scripts/check-document.mbtx
 
+      - name: test error-code checker
+        run: moon test next/check_error_docs.mbtx
+
       - name: check error-code examples
         run: moonx next/check_error_docs.mbtx all
 

@@ -61,32 +61,59 @@ enum Expectation {
 }
 
 ///|
-fn Expectation::describe(self : Expectation) -> String {
-  match self {
-    Clean => "a successful check with no diagnostics"
-    Warning(code) => "only E\{code} (warning or error)"
-    ErrorCode(code) => "a failed check with E\{code}"
-  }
-}
-
-///|
-fn Expectation::accepts(
+fn Expectation::mismatch(
   self : Expectation,
   status : Int32,
   output : String,
-) -> Bool {
+) -> String? {
   let numbered = re"(?:Warning|Error): \[([0-9]{4})\]"
   match self {
-    Clean => status == 0 && numbered.execute(output) is None
+    Clean => {
+      guard status == 0 && numbered.execute(output) is None else {
+        return Some("a successful check with no diagnostics")
+      }
+    }
     Warning(expected) => {
       // Warnings may be promoted to errors, but no other code is expected.
       let codes = numbered.find(output).map(m => m.group(1).unwrap()).collect()
-      !codes.is_empty() && codes.all(code => code == expected)
+      guard !codes.is_empty() && codes.all(code => code == expected) else {
+        return Some("only E\{expected} (warning or error)")
+      }
     }
-    // Error recovery may emit additional diagnostics.
-    ErrorCode(expected) =>
-      status != 0 && output.contains("Error: [\{expected}]")
+    ErrorCode("3022") if status == 0 => {
+      // Newer Moon versions ignore alert-list and print a migration warning.
+      let warned = output
+        .split("\n")
+        .any(line => {
+          line =~ (
+            re"^Warning: `alert-list` in .+ is no longer supported by Moon\.",
+            after=_,
+          )
+        })
+      guard warned && numbered.execute(output) is None else {
+        return Some("a warning that alert-list is no longer supported")
+      }
+    }
+    ErrorCode(expected) => {
+      // Error recovery may emit additional diagnostics.
+      guard status != 0 && output.contains("Error: [\{expected}]") else {
+        return Some("a failed check with E\{expected}")
+      }
+    }
   }
+  None
+}
+
+///|
+test "E3022 requires either the compiler error or the migration warning" {
+  let expected = Expectation::ErrorCode("3022")
+  let warning = "Warning: `alert-list` in moon.pkg is no longer supported by Moon."
+  assert_true(expected.mismatch(1, "Error: [3022]") is None)
+  assert_true(expected.mismatch(0, "Checking package\n\{warning}\r\n") is None)
+  assert_true(expected.mismatch(0, "") is Some(_))
+  assert_true(expected.mismatch(0, "Note: \{warning}") is Some(_))
+  assert_true(expected.mismatch(0, "\{warning}\nWarning: [0001]") is Some(_))
+  assert_true(expected.mismatch(1, warning) is Some(_))
 }
 
 ///|
@@ -116,13 +143,11 @@ async fn check_example(
       stderr=DuplicateStdout,
     )
     let output = result.stdout_text()
-    if expected.accepts(result.exit_code, output) {
+    guard expected.mismatch(result.exit_code, output) is Some(reason) else {
       return true
     }
     println(rerun)
-    println(
-      "Expected \{expected.describe()}. Exit status: \{result.exit_code}.",
-    )
+    println("Expected \{reason}. Exit status: \{result.exit_code}.")
     println(
       if output.trim_end().is_empty() {
         "(no compiler output)"
