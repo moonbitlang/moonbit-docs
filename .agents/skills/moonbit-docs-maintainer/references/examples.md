@@ -12,7 +12,7 @@ Use this reference for runnable examples under `next/sources/`, excluding
 - `next/sources/<example>/**/*.mbt`: MoonBit source files.
 - `next/sources/single-file/README.mbt.md`: single-file example checked in
   single-file mode.
-- `scripts/check-document.py`: repo-level example checker.
+- `scripts/check-document.mbtx`: repo-level example checker.
 
 ## Workflow
 
@@ -27,10 +27,10 @@ Use this reference for runnable examples under `next/sources/`, excluding
 
 ## Validation
 
-Run repo-level Python commands from the repository root.
+Run the example checker from the repository root.
 
 - All non-error-code examples: `just check-docs`
-- If `just` is unavailable: `python3 scripts/check-document.py`
+- If `just` is unavailable: `moonx scripts/check-document.mbtx`
 - Targeted check from an example root:
   - `moon check --deny-warn --target all`
   - `moon test --deny-warn --target all`

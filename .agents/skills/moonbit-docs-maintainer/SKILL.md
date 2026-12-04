@@ -62,7 +62,7 @@ unavailable.
 - `just check-error 0001`: checks one four-digit error code.
 
 If `just` is unavailable, use the task-specific fallback in the relevant
-reference. Example checks fall back to Python scripts; Sphinx and i18n tasks
+reference. Example checks fall back to MoonBit scripts; Sphinx and i18n tasks
 fall back to manual `cd next` commands.
 
 ## General Rules
@@ -85,9 +85,9 @@ Choose the smallest useful check:
 - Sphinx docs: `just docs-html`
 - Chinese Sphinx build: `just docs-html-zh`
 - Japanese Sphinx build: `just docs-html-ja`
-- MoonBit docs examples: `python3 scripts/check-document.py`
-- Error-code examples: `python3 next/check_error_docs.py all`
-- One error code: `python3 next/check_error_docs.py 0001`
+- MoonBit docs examples: `moonx scripts/check-document.mbtx`
+- Error-code examples: `moonx next/check_error_docs.mbtx all`
+- One error code: `moonx next/check_error_docs.mbtx 0001`
 - Tour build: `cd moonbit-tour && pnpm build`
 - Prose lint: `autocorrect . --lint --no-diff-bg-color`
 

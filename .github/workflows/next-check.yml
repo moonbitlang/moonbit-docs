@@ -7,6 +7,7 @@ on:
   pull_request:
     paths:
       - next/**
+      - scripts/check-document.mbtx
       - .github/workflows/next-check.yml
   schedule:
     - cron: "0 10 * * 2"
@@ -36,11 +37,6 @@ jobs:
         with:
           version: ${{ matrix.version }}
 
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.x"
-
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
 
@@ -55,12 +51,10 @@ jobs:
         run: cargo install --locked --version "$env:SCRUT_VERSION" scrut
 
       - name: moon check and test
-        run: |
-          python scripts/check-document.py
+        run: moonx scripts/check-document.mbtx
 
       - name: check error-code examples
-        run: |
-          python next/check_error_docs.py all
+        run: moonx next/check_error_docs.mbtx all
 
       - name: Workspace command transcript
         shell: bash

@@ -11,7 +11,7 @@ currently have prose only.
 - `next/sources/error_codes/0001_error/`: example expected to trigger the code.
 - `next/sources/error_codes/0001_fixed/`: fixed example expected to pass without
   warnings or errors.
-- `next/check_error_docs.py`: validation script.
+- `next/check_error_docs.mbtx`: validation script.
 
 ## Workflow
 
@@ -33,8 +33,8 @@ Run the checker from the repository root.
 - One code: `just check-error 0001`
 - All codes: `just check-errors`
 - If `just` is unavailable:
-  - `python3 next/check_error_docs.py 0001`
-  - `python3 next/check_error_docs.py all`
+  - `moonx next/check_error_docs.mbtx 0001`
+  - `moonx next/check_error_docs.mbtx all`
 
 The checker runs `moon clean` and `moon check` inside each example project with
 `NO_COLOR=1`, then matches `Warning: [0001]` or `Error: [0001]` patterns.
@@ -50,5 +50,5 @@ it as not migrated and skips it successfully.
   still being migrated.
 - If the compiler output changed, update the examples first and then adjust the
   prose.
-- Do not use `scripts/check-document.py` for error-code examples; it explicitly
+- Do not use `scripts/check-document.mbtx` for error-code examples; it explicitly
   skips them.
