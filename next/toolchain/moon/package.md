@@ -1225,6 +1225,8 @@ nan_pattern                Pattern on a NaN constant, which never matches.      
 regex_runtime_fallback     Regex match over the compile limits, which runs on the runtime engine.  97 off
 cancellable_defer          Fragile cancellable async code inside `defer`/`errdefer`        98 warn
 pending_deprecated         Usage of an API marked `#pending_deprecated`, to migrate with `moon fix`.  99 off
+mixed_multiline_string     Mixed `$|` and `#|` prefixes in a multiline string.            100 off
+unsafe_operation           usage of an API marked `#unsafe`                               101 off
 all                        all warnings
 state: warn = enabled, error = promoted to error, off = disabled
 note: default alert exceptions: alert_unsafe=off
