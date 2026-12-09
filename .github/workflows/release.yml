@@ -32,7 +32,7 @@ jobs:
     steps:
       - name: Validate release tag
         working-directory: ${{ github.workspace }}
-        run: '[[ "$DOCS_RELEASE" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]'
+        run: '[[ "$DOCS_RELEASE" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-rc[0-9]+)?$ ]]'
       - uses: actions/checkout@v4
         with:
           ref: refs/tags/${{ inputs.release_tag || github.ref_name }}
