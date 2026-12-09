@@ -31,49 +31,72 @@ msgid ""
 "In `.mbtx` scripts, this error also rejects imports outside frontmatter. "
 "Enclose script imports in `---` lines at the beginning of the file; see "
 "[Running `.mbtx` Scripts](/toolchain/moon/script-mode.md) for examples."
-msgstr "`.mbtx` スクリプトでは、frontmatter の外にあるインポートもこのエラーになります。ファイルの先頭でスクリプトのインポートを `---` の行で囲んでください。例は[`.mbtx` スクリプトの実行](/toolchain/moon/script-mode.md)を参照してください。"
+msgstr ""
+"`.mbtx` スクリプトでは、frontmatter の外にあるインポートもこのエラーになります。ファイルの先頭でスクリプトのインポートを "
+"`---` の行で囲んでください。例は[`.mbtx` スクリプトの実行](/toolchain/moon/script-"
+"mode.md)を参照してください。"
 
-#: ../../language/error_codes/E3001.md:5
+#: ../../language/error_codes/E3001.md:9
 msgid "Erroneous example"
 msgstr ""
 
-#: ../../language/error_codes/E3001.md:7
+#: ../../language/error_codes/E3001.md:11
 msgid ""
 "test {\n"
 "  println('3)\n"
 "}\n"
 msgstr ""
 
-#: ../../language/error_codes/E3001.md:11
+#: ../../language/error_codes/E3001.md:15
 msgid "This example gives the following error on line 2:"
 msgstr ""
 
-#: ../../language/error_codes/E3001.md:13
+#: ../../language/error_codes/E3001.md:17
 msgid "Lexing error: unrecognized character u32:0x27\n"
 msgstr ""
 
-#: ../../language/error_codes/E3001.md:17
+#: ../../language/error_codes/E3001.md:21
 msgid ""
 "... which indicates that the compiler does not know how to interpret the "
 "dangling character `'` (ASCII 0x27) on that line as a part of a MoonBit "
 "token."
 msgstr ""
 
-#: ../../language/error_codes/E3001.md:21
+#: ../../language/error_codes/E3001.md:25
+msgid ""
+"An unsupported Unicode escape in a `Byte` literal also produces this "
+"error:"
+msgstr "`Byte` リテラルでサポートされていない Unicode エスケープを使った場合も、このエラーが発生します："
+
+#: ../../language/error_codes/E3001.md:27
+msgid ""
+"///|\n"
+"test {\n"
+"  let _ : Byte = b'\\uD000'\n"
+"}\n"
+msgstr ""
+
+#: ../../language/error_codes/E3001.md:31
 msgid "Suggestion"
 msgstr ""
 
-#: ../../language/error_codes/E3001.md:23
+#: ../../language/error_codes/E3001.md:33
+msgid ""
+"Use a byte escape such as `b'\\x41'` instead of a Unicode escape in a "
+"`Byte` literal."
+msgstr "`Byte` リテラルでは、Unicode エスケープではなく `b'\\x41'` のようなバイトエスケープを使ってください。"
+
+#: ../../language/error_codes/E3001.md:35
 msgid ""
 "Change your code to strictly follow the MoonBit syntax rules, so that it "
 "only contains valid MoonBit tokens."
 msgstr ""
 
-#: ../../language/error_codes/E3001.md:26
+#: ../../language/error_codes/E3001.md:38
 msgid "In the above example, the missing closing apostrophe should be added:"
 msgstr ""
 
-#: ../../language/error_codes/E3001.md:28
+#: ../../language/error_codes/E3001.md:40
 msgid ""
 "///|\n"
 "test {\n"

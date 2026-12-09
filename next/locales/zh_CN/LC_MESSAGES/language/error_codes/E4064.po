@@ -45,26 +45,16 @@ msgid ""
 msgstr ""
 
 #: ../../language/error_codes/E4064.md:14
-msgid "Another case is using an unsupported escape sequence in a `Byte` literal:"
-msgstr "另一种情况是在 `Byte` 字面量中使用不支持的转义序列："
-
-#: ../../language/error_codes/E4064.md:16
 msgid ""
-"///|\n"
-"test {\n"
-"  let _ : Byte = b'\\uD000'\n"
-"}\n"
-msgstr ""
+"An unsupported Unicode escape in a `Byte` literal produces "
+"[E3001](./E3001.md) instead."
+msgstr "在 `Byte` 字面量中使用不支持的 Unicode 转义会产生 [E3001](./E3001.md)，而不是此错误。"
 
-#: ../../language/error_codes/E4064.md:20
-msgid "Only `\\x` and `\\o` escape sequences are supported in `Byte` literal."
-msgstr "在 `Byte` 字面量中，只能使用 `\\x` 和 `\\o` 形式的转义序列。"
-
-#: ../../language/error_codes/E4064.md:22
+#: ../../language/error_codes/E4064.md:17
 msgid "Suggestion"
 msgstr "修改建议"
 
-#: ../../language/error_codes/E4064.md:24
+#: ../../language/error_codes/E4064.md:19
 msgid ""
 "Use a valid Unicode code point for `Char` and `String` literals. For "
 "`Byte` literals, use byte escape sequences such as `\\x` or `\\o`:"
@@ -72,7 +62,7 @@ msgstr ""
 "对 `Char` 和 `String` 字面量使用合法的 Unicode 码位。对 `Byte` 字面量，请使用 `\\x` 或 `\\o` "
 "这样的字节转义序列："
 
-#: ../../language/error_codes/E4064.md:27
+#: ../../language/error_codes/E4064.md:22
 msgid ""
 "///|\n"
 "test {\n"
