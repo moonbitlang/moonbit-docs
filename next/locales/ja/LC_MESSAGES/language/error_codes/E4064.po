@@ -45,32 +45,22 @@ msgid ""
 msgstr ""
 
 #: ../../language/error_codes/E4064.md:14
-msgid "Another case is using an unsupported escape sequence in a `Byte` literal:"
-msgstr ""
-
-#: ../../language/error_codes/E4064.md:16
 msgid ""
-"///|\n"
-"test {\n"
-"  let _ : Byte = b'\\uD000'\n"
-"}\n"
-msgstr ""
+"An unsupported Unicode escape in a `Byte` literal produces "
+"[E3001](./E3001.md) instead."
+msgstr "`Byte` リテラルでサポートされていない Unicode エスケープを使うと、代わりに [E3001](./E3001.md) が発生します。"
 
-#: ../../language/error_codes/E4064.md:20
-msgid "Only `\\x` and `\\o` escape sequences are supported in `Byte` literal."
-msgstr ""
-
-#: ../../language/error_codes/E4064.md:22
+#: ../../language/error_codes/E4064.md:17
 msgid "Suggestion"
 msgstr ""
 
-#: ../../language/error_codes/E4064.md:24
+#: ../../language/error_codes/E4064.md:19
 msgid ""
 "Use a valid Unicode code point for `Char` and `String` literals. For "
 "`Byte` literals, use byte escape sequences such as `\\x` or `\\o`:"
 msgstr ""
 
-#: ../../language/error_codes/E4064.md:27
+#: ../../language/error_codes/E4064.md:22
 msgid ""
 "///|\n"
 "test {\n"

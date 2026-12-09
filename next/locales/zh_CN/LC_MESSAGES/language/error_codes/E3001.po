@@ -31,49 +31,71 @@ msgid ""
 "In `.mbtx` scripts, this error also rejects imports outside frontmatter. "
 "Enclose script imports in `---` lines at the beginning of the file; see "
 "[Running `.mbtx` Scripts](/toolchain/moon/script-mode.md) for examples."
-msgstr "在 `.mbtx` 脚本中，frontmatter 外的导入也会触发此错误。请在文件开头用 `---` 行包围脚本导入；示例见[运行 `.mbtx` 脚本](/toolchain/moon/script-mode.md)。"
+msgstr ""
+"在 `.mbtx` 脚本中，frontmatter 外的导入也会触发此错误。请在文件开头用 `---` 行包围脚本导入；示例见[运行 "
+"`.mbtx` 脚本](/toolchain/moon/script-mode.md)。"
 
-#: ../../language/error_codes/E3001.md:5
+#: ../../language/error_codes/E3001.md:9
 msgid "Erroneous example"
 msgstr "错误示例"
 
-#: ../../language/error_codes/E3001.md:7
+#: ../../language/error_codes/E3001.md:11
 msgid ""
 "test {\n"
 "  println('3)\n"
 "}\n"
 msgstr ""
 
-#: ../../language/error_codes/E3001.md:11
+#: ../../language/error_codes/E3001.md:15
 msgid "This example gives the following error on line 2:"
 msgstr "这个例子在第 2 行给出了以下错误："
 
-#: ../../language/error_codes/E3001.md:13
+#: ../../language/error_codes/E3001.md:17
 msgid "Lexing error: unrecognized character u32:0x27\n"
 msgstr ""
 
-#: ../../language/error_codes/E3001.md:17
+#: ../../language/error_codes/E3001.md:21
 msgid ""
 "... which indicates that the compiler does not know how to interpret the "
 "dangling character `'` (ASCII 0x27) on that line as a part of a MoonBit "
 "token."
 msgstr "这表明编译器不知道如何将该行上的悬空字符 `'`（ASCII 0x27）解释为 MoonBit 记号的一部分。"
 
-#: ../../language/error_codes/E3001.md:21
+#: ../../language/error_codes/E3001.md:25
+msgid ""
+"An unsupported Unicode escape in a `Byte` literal also produces this "
+"error:"
+msgstr "在 `Byte` 字面量中使用不支持的 Unicode 转义也会产生此错误："
+
+#: ../../language/error_codes/E3001.md:27
+msgid ""
+"///|\n"
+"test {\n"
+"  let _ : Byte = b'\\uD000'\n"
+"}\n"
+msgstr ""
+
+#: ../../language/error_codes/E3001.md:31
 msgid "Suggestion"
 msgstr "建议"
 
-#: ../../language/error_codes/E3001.md:23
+#: ../../language/error_codes/E3001.md:33
+msgid ""
+"Use a byte escape such as `b'\\x41'` instead of a Unicode escape in a "
+"`Byte` literal."
+msgstr "在 `Byte` 字面量中使用 `b'\\x41'` 这样的字节转义，而不是 Unicode 转义。"
+
+#: ../../language/error_codes/E3001.md:35
 msgid ""
 "Change your code to strictly follow the MoonBit syntax rules, so that it "
 "only contains valid MoonBit tokens."
 msgstr "更改你的代码，严格遵循 MoonBit 语法规则，确保它仅包含有效的 MoonBit 记号。"
 
-#: ../../language/error_codes/E3001.md:26
+#: ../../language/error_codes/E3001.md:38
 msgid "In the above example, the missing closing apostrophe should be added:"
 msgstr "在上面的例子中，应该添加缺失的闭合撇号："
 
-#: ../../language/error_codes/E3001.md:28
+#: ../../language/error_codes/E3001.md:40
 msgid ""
 "///|\n"
 "test {\n"

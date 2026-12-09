@@ -1,5 +1,6 @@
 ----
 import {
+  "moonbitlang/core/async",
   "moonbitlang/core/argparse",
   "moonbitlang/core/async/fs",
   "moonbitlang/core/async/process",
@@ -40,11 +41,14 @@ enum Example {
   Missing
   Project
   Script
+  Cases
 }
 
 ///|
 async fn example_kind(dir : String) -> Example {
-  if @fs.exists("\{dir}/main.mbtx") {
+  if @fs.exists("\{dir}/cases") {
+    Cases
+  } else if @fs.exists("\{dir}/main.mbtx") {
     Script
   } else if @fs.exists("\{dir}/moon.mod") || @fs.exists("\{dir}/moon.mod.json") {
     Project
@@ -123,10 +127,31 @@ async fn check_example(
   kind : Example,
   expected : Expectation,
 ) -> Bool {
+  // Check independent snippets separately so one diagnostic cannot mask another.
+  if kind is Cases {
+    let cases = @fs.readdir("\{root}/\{example}/cases", sort=true)
+    if cases.is_empty() {
+      println("\{example}/cases: no examples found")
+      return false
+    }
+    let mut passed = true
+    for name in cases {
+      let child = "\{example}/cases/\{name}"
+      let child_kind = example_kind("\{root}/\{child}")
+      if child_kind is Missing {
+        println("\{child}: missing example project or script")
+        passed = false
+      } else if !check_example(root, child, child_kind, expected) {
+        passed = false
+      }
+    }
+    return passed
+  }
   let args = match kind {
     Missing => return true
     Project => ["check"]
     Script => ["check", "main.mbtx"]
+    Cases => abort("cases handled above")
   }
   let dir = "\{root}/\{example}"
   let rerun = "$ moon -C \{example} \{args.join(" ")}"
@@ -169,6 +194,33 @@ fn print_codes(label : String, codes : Array[String]) -> Unit {
   if !codes.is_empty() {
     println("\{label}: \{codes.join(", ")}")
   }
+}
+
+///|
+async test "independent cases cannot mask a valid or wrong-diagnostic case" {
+  let root = @fs.tmpdir(prefix="error-doc-cases")
+  defer @fs.remove(root, recursive=true)
+  let expected = Expectation::ErrorCode("3001")
+  @fs.mkdir("\{root}/example/cases", recursive=true)
+  assert_false(check_example(root, "example", Cases, expected))
+  for name in ["first", "second"] {
+    let dir = "\{root}/example/cases/\{name}"
+    @fs.mkdir(dir)
+    @fs.write_text("\{dir}/moon.mod", "name = \"test/\{name}\"\n")
+    @fs.write_text("\{dir}/moon.pkg", "")
+    @fs.write_text("\{dir}/top.mbt", "test { let _ : Byte = b'\\uD000' }\n")
+  }
+  assert_true(example_kind("\{root}/example") is Cases)
+  assert_true(check_example(root, "example", Cases, expected))
+  for name in ["first", "second"] {
+    let source = "\{root}/example/cases/\{name}/top.mbt"
+    @fs.write_text(source, "test { let _ : Byte = b'A' }\n")
+    assert_false(check_example(root, "example", Cases, expected))
+    @fs.write_text(source, "test { println('\\uD800') }\n")
+    assert_false(check_example(root, "example", Cases, expected))
+    @fs.write_text(source, "test { let _ : Byte = b'\\uD000' }\n")
+  }
+  assert_true(check_example(root, "example", Cases, expected))
 }
 
 ///|
