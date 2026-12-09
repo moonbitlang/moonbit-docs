@@ -1,0 +1,90 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, International Digital Economy Academy
+# This file is distributed under the same license as the MoonBit package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: MoonBit \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 12:08+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.16.0\n"
+
+#: ../../language/error_codes/E0101.md:1
+msgid "E0101"
+msgstr ""
+
+#: ../../language/error_codes/E0101.md:3
+msgid "Warning name: `unsafe_operation`"
+msgstr "警告名：`unsafe_operation`"
+
+#: ../../language/error_codes/E0101.md:5
+msgid ""
+"An API marked with `#unsafe` is used without acknowledging its safety "
+"requirements."
+msgstr "`#unsafe` が付いた API が、安全上の要件を満たすことを明示せずに使用されています。"
+
+#: ../../language/error_codes/E0101.md:8
+msgid ""
+"This warning is disabled by default. Enable it in the package "
+"configuration:"
+msgstr "この警告は既定で無効です。パッケージ設定で有効にできます："
+
+#: ../../language/error_codes/E0101.md:10
+msgid "warnings = \"+unsafe_operation\"\n"
+msgstr ""
+
+#: ../../language/error_codes/E0101.md:14
+msgid "Erroneous example"
+msgstr "警告が発生する例"
+
+#: ../../language/error_codes/E0101.md:16
+msgid ""
+"///|\n"
+"#unsafe\n"
+"fn divide_nonzero(value : Int32, divisor : Int32) -> Int32 {\n"
+"  value / divisor\n"
+"}\n"
+"\n"
+"///|\n"
+"test {\n"
+"  inspect(divide_nonzero(10, 2), content=\"5\")\n"
+"}\n"
+msgstr ""
+
+#: ../../language/error_codes/E0101.md:20
+msgid "Suggestion"
+msgstr "対処方法"
+
+#: ../../language/error_codes/E0101.md:22
+msgid ""
+"Prefer a safe API when one is available. Otherwise, verify the unsafe "
+"API's requirements and mark the enclosing function or test with "
+"`#trust_unsafe`. This attribute suppresses the warning; it does not check"
+" those requirements or make an unsafe operation safe. Here, the divisor "
+"is the nonzero constant `2`."
+msgstr "安全な API がある場合は、そちらを優先してください。それ以外の場合は、安全でない API の要件を満たすことを確認し、それを含む関数またはテストに `#trust_unsafe` を付けてください。この属性は警告を抑制するだけで、要件を検査したり、安全でない操作を安全にしたりするものではありません。この例の除数は、ゼロではない定数 `2` です。"
+
+#: ../../language/error_codes/E0101.md:27
+msgid ""
+"///|\n"
+"#unsafe\n"
+"fn divide_nonzero(value : Int32, divisor : Int32) -> Int32 {\n"
+"  value / divisor\n"
+"}\n"
+"\n"
+"///|\n"
+"#trust_unsafe\n"
+"test {\n"
+"  let result = divide_nonzero(10, 2)\n"
+"  inspect(result, content=\"5\")\n"
+"}\n"
+msgstr ""
