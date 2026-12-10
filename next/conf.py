@@ -9,8 +9,8 @@
 import os
 
 project = 'MoonBit'
-author = 'International Digital Economy Academy'
-copyright = '%Y, {author}'.format(author=author)
+author = 'MoonBit Technology Co., Ltd.'
+copyright = '%Y, {author}'.format(author=author.rstrip('.'))
 rtd_version = os.getenv('READTHEDOCS_VERSION') or ''
 release = os.getenv('DOCS_RELEASE') or (
     rtd_version if rtd_version and rtd_version != 'latest' else 'nightly'
@@ -22,8 +22,8 @@ rtd_language = (os.getenv('READTHEDOCS_LANGUAGE') or '').lower()
 local_language = (os.getenv('LANGUAGE') or '').split('.')[0]
 if rtd_language == 'zh-cn' or local_language == 'zh_CN':  # For local build
     project = 'MoonBit 月兔'
-    author = '粤港澳大湾区数字经济院'
-    copyright = '%Y, {author}'.format(author=author)
+    author = '月比特科技'
+    copyright = '%Y, {author}'.format(author=author.rstrip('.'))
     language = 'zh_CN'
     import jieba
     # For Chinese searching
