@@ -1011,7 +1011,7 @@ Variable initialization clauses, loop conditions, and update clauses are all opt
 
 The `for` loop also supports `continue`, `break`, and `nobreak` clauses. Like the `while` loop, the `for` loop can also return a value using the `break` and `nobreak` clauses.
 
-The `continue` statement skips the remaining part of the current iteration of the `for` loop (including the update clause) and proceeds to the next iteration. The `continue` statement can also update the binding variables of the `for` loop, as long as it is followed by expressions that match the number of binding variables, separated by commas.
+`continue` skips the rest of the loop body. With no arguments, it runs the update clause in the loop header. With arguments, it skips the update clause and uses the supplied values for the next iteration. Supply one expression per loop variable, in declaration order, separated by commas.
 
 For example, the following program calculates the sum of even numbers from 1 to 6:
 
