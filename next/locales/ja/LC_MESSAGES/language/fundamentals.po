@@ -2821,16 +2821,16 @@ msgstr ""
 "`for` ループも `continue`、`break`、`nobreak` 節をサポートします。`while` ループと同様に、`for` "
 "ループも `break` と `nobreak` 節を使って値を返せます。"
 
-#: ../../language/fundamentals.md:999
+#: ../../language/fundamentals.md:1014
 msgid ""
-"The `continue` statement skips the remaining part of the current "
-"iteration of the `for` loop (including the update clause) and proceeds to"
-" the next iteration. The `continue` statement can also update the binding"
-" variables of the `for` loop, as long as it is followed by expressions "
-"that match the number of binding variables, separated by commas."
+"`continue` skips the rest of the loop body. With no arguments, it runs "
+"the update clause in the loop header. With arguments, it skips the update"
+" clause and uses the supplied values for the next iteration. Supply one "
+"expression per loop variable, in declaration order, separated by commas."
 msgstr ""
-"`continue` 文は `for` ループの現在の反復の残り（更新節を含む）を飛ばして次の反復に進みます。`continue` "
-"文は、束縛変数の個数に一致する式をカンマ区切りで続けることで、`for` ループの束縛変数も更新できます。"
+"`continue` "
+"はループ本体の残りの処理をスキップします。引数がない場合は、ループヘッダーの更新節を実行します。引数がある場合は、更新節をスキップし、指定した値で次の反復を開始します。ループ変数の宣言順に、変数ごとに"
+" 1 つずつ式をカンマ区切りで指定します。"
 
 #: ../../language/fundamentals.md:1001
 msgid ""
