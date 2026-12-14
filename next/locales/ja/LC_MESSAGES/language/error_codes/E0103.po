@@ -1,0 +1,71 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, MoonBit Technology Co., Ltd
+# This file is distributed under the same license as the MoonBit package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: MoonBit \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 14:07+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.16.0\n"
+
+#: ../../language/error_codes/E0103.md:1
+msgid "E0103"
+msgstr ""
+
+#: ../../language/error_codes/E0103.md:3
+msgid "Warning name: `based_int_float_literal`"
+msgstr "警告名：`based_int_float_literal`"
+
+#: ../../language/error_codes/E0103.md:5
+msgid ""
+"A binary, octal, or hexadecimal integer literal is used where a `Float`, "
+"`Double`, or `Json` is expected. This implicit overloading is allowed but"
+" unnecessary and can be misleading. For example, `0x10` used as a "
+"`Double` means `16.0`; MoonBit does not reinterpret the bits as a "
+"floating-point representation."
+msgstr "`Float`、`Double`、または `Json` が期待される箇所で、2 進、8 進、または 16 進の整数リテラルを使用しています。この暗黙のオーバーロードは許可されていますが、不要で誤解を招くことがあります。たとえば、`Double` として使う `0x10` は数値 `16.0` を表します。ビット列を浮動小数点数として再解釈するわけではありません。"
+
+#: ../../language/error_codes/E0103.md:11
+msgid "Erroneous example"
+msgstr "警告が発生する例"
+
+#: ../../language/error_codes/E0103.md:13
+msgid ""
+"///|\n"
+"test {\n"
+"  let distance : Double = 0x10\n"
+"  inspect(distance, content=\"16\")\n"
+"}\n"
+msgstr ""
+
+#: ../../language/error_codes/E0103.md:17
+msgid "Suggestion"
+msgstr "対処方法"
+
+#: ../../language/error_codes/E0103.md:19
+msgid ""
+"Use a decimal literal such as `16.0` for a `Double` or `Float`, or `16` "
+"for a `Json` number. If hexadecimal notation is useful, include a point: "
+"`0x10.0` is a hexadecimal floating-point literal and does not trigger "
+"this warning."
+msgstr "`Double` や `Float` には `16.0`、`Json` の数値には `16` のような 10 進リテラルを使います。16 進表記を使いたい場合は小数点を付けてください。`0x10.0` は 16 進浮動小数点リテラルなので、この警告は発生しません。"
+
+#: ../../language/error_codes/E0103.md:24
+msgid ""
+"///|\n"
+"test {\n"
+"  let distance : Double = 16.0\n"
+"  let hex_distance : Double = 0x10.0\n"
+"  assert_eq(hex_distance, distance)\n"
+"}\n"
+msgstr ""

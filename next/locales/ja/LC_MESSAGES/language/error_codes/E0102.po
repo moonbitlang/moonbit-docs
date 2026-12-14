@@ -1,0 +1,88 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, MoonBit Technology Co., Ltd
+# This file is distributed under the same license as the MoonBit package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: MoonBit \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 14:07+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.16.0\n"
+
+#: ../../language/error_codes/E0102.md:1
+msgid "E0102"
+msgstr ""
+
+#: ../../language/error_codes/E0102.md:3
+msgid "Warning name: `pub_struct_all_private`"
+msgstr "警告名：`pub_struct_all_private`"
+
+#: ../../language/error_codes/E0102.md:5
+msgid ""
+"Marking every field of a `pub struct` as `priv` is redundant. A plain "
+"`struct` already lets other packages name the type without exposing its "
+"fields. Use `pub struct` when other packages should be able to read at "
+"least one field."
+msgstr "`pub struct` の全フィールドに `priv` を付けるのは冗長です。単に `struct` と宣言すれば、他のパッケージから型名を参照でき、フィールドは公開されません。他のパッケージから少なくとも 1 つのフィールドを読み取れるようにする場合に `pub struct` を使います。"
+
+#: ../../language/error_codes/E0102.md:10
+msgid "Erroneous example"
+msgstr "警告が発生する例"
+
+#: ../../language/error_codes/E0102.md:12
+msgid ""
+"///|\n"
+"pub struct Counter {\n"
+"  priv value : Int32\n"
+"}\n"
+"\n"
+"///|\n"
+"pub fn Counter::new() -> Counter {\n"
+"  Counter::{ value: 0 }\n"
+"}\n"
+"\n"
+"///|\n"
+"pub fn Counter::get(self : Counter) -> Int32 {\n"
+"  self.value\n"
+"}\n"
+msgstr ""
+
+#: ../../language/error_codes/E0102.md:16
+msgid "Suggestion"
+msgstr "対処方法"
+
+#: ../../language/error_codes/E0102.md:18
+msgid ""
+"To hide the representation, remove `pub` from the struct and `priv` from "
+"its fields. The type is abstract outside its package. Other packages can "
+"still call `Counter::new` and `get`."
+msgstr ""
+"内部表現を隠すには、構造体の `pub` と各フィールドの `priv` を削除します。パッケージの外では抽象型になりますが、他のパッケージからも"
+" `Counter::new` と `get` を呼び出せます。"
+
+#: ../../language/error_codes/E0102.md:22
+msgid ""
+"///|\n"
+"struct Counter {\n"
+"  value : Int32\n"
+"}\n"
+"\n"
+"///|\n"
+"pub fn Counter::new() -> Counter {\n"
+"  Counter::{ value: 0 }\n"
+"}\n"
+"\n"
+"///|\n"
+"pub fn Counter::get(self : Counter) -> Int32 {\n"
+"  self.value\n"
+"}\n"
+msgstr ""
