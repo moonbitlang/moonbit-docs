@@ -94,12 +94,15 @@ msgid ""
 "the exported `_start` function, which runs `init` and then `main`."
 msgstr "[`pkgtype(kind: \"executable\")`](/toolchain/moon/package.md#package-type) の場合、モジュールをインスタンス化しても `init` は実行されません。ホストはエクスポートされた `_start` 関数を呼び出す必要があります。この関数は `init`、`main` の順に実行します。"
 
-#: ../../language/ffi.md:37 ../../language/ffi.md:56
+#: ../../language/ffi.md:37 ../../language/ffi.md:58
 msgid ""
 "For `pkgtype(kind: \"foreign_library\")`, the WebAssembly start function "
 "runs `init` during instantiation. The host can then call the exported "
-"functions directly, without calling `_start`."
-msgstr "`pkgtype(kind: \"foreign_library\")` の場合、インスタンス化時に WebAssembly の start 関数が `init` を実行します。その後、ホストは `_start` を呼び出さずに、エクスポートされた関数を直接呼び出せます。"
+"functions directly. Using the start function avoids adding an extra "
+"export such as `_start` that could break compatibility with the host's "
+"expected ABI. MoonBit aims to preserve ABI compatibility but does not "
+"guarantee it."
+msgstr "`pkgtype(kind: \"foreign_library\")` の場合、インスタンス化時に WebAssembly の start 関数が `init` を実行します。その後、ホストはエクスポートされた関数を直接呼び出せます。start 関数を使うことで、ホストが想定する ABI との互換性を損なうおそれのある `_start` などの関数を追加でエクスポートせずに済みます。MoonBit は ABI の互換性の維持を目指していますが、保証はしていません。"
 
 #: ../../language/ffi.md:36 ../../language/ffi.md:49
 msgid ""
@@ -132,7 +135,7 @@ msgstr ""
 msgid "JS string builtins"
 msgstr "JS string builtins"
 
-#: ../../language/ffi.md:52
+#: ../../language/ffi.md:54
 msgid ""
 "For [`pkgtype(kind: \"executable\")`](/toolchain/moon/package.md#package-"
 "type), the WebAssembly start function runs `init` during instantiation. "
