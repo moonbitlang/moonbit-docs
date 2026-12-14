@@ -84,20 +84,6 @@ fn Expectation::mismatch(
         return Some("only E\{expected} (warning or error)")
       }
     }
-    ErrorCode("3022") if status == 0 => {
-      // Newer Moon versions ignore alert-list and print a migration warning.
-      let warned = output
-        .split("\n")
-        .any(line => {
-          line =~ (
-            re"^Warning: `alert-list` in .+ is no longer supported by Moon\.",
-            after=_,
-          )
-        })
-      guard warned && numbered.execute(output) is None else {
-        return Some("a warning that alert-list is no longer supported")
-      }
-    }
     ErrorCode(expected) => {
       // Error recovery may emit additional diagnostics.
       guard status != 0 && output.contains("Error: [\{expected}]") else {
@@ -106,18 +92,6 @@ fn Expectation::mismatch(
     }
   }
   None
-}
-
-///|
-test "E3022 requires either the compiler error or the migration warning" {
-  let expected = Expectation::ErrorCode("3022")
-  let warning = "Warning: `alert-list` in moon.pkg is no longer supported by Moon."
-  assert_true(expected.mismatch(1, "Error: [3022]") is None)
-  assert_true(expected.mismatch(0, "Checking package\n\{warning}\r\n") is None)
-  assert_true(expected.mismatch(0, "") is Some(_))
-  assert_true(expected.mismatch(0, "Note: \{warning}") is Some(_))
-  assert_true(expected.mismatch(0, "\{warning}\nWarning: [0001]") is Some(_))
-  assert_true(expected.mismatch(1, warning) is Some(_))
 }
 
 ///|
