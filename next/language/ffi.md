@@ -30,7 +30,15 @@ By Wasm we refer to WebAssembly with some post-MVP proposals including:
 - multi-value
 - reference-types
 
-For better compatibility, the `init` function will be compiled as [`start` function](https://webassembly.github.io/spec/core/syntax/modules.html#start-function), and the `main` function will be exported as `_start`.
+For [`pkgtype(kind: "executable")`](/toolchain/moon/package.md#package-type),
+instantiating the module does not run `init`. The host must call the exported
+`_start` function, which runs `init` and then `main`.
+
+For `pkgtype(kind: "foreign_library")`, the WebAssembly start function runs
+`init` during instantiation. The host can then call the exported functions
+directly. Using the start function avoids adding an extra export such as
+`_start` that could break compatibility with the host's expected ABI.
+MoonBit aims to preserve ABI compatibility but does not guarantee it.
 
 ```{note}
 For Wasm backends, all functions interacting with outside world relies on the host. For example, the `println` for Wasm and Wasm GC backend relies on importing a function `spectest.print_char` that prints a UTF-16 code unit for each call. The `env` package in standard library and some packages in `moonbitlang/x` relies on specific host function defined for MoonBit runtime. Avoid using them if you want to make the generated Wasm portable.
@@ -43,7 +51,15 @@ By Wasm GC we refer to WebAssembly with Garbage Collection proposal, meaning tha
 - multi-value
 - JS string builtins
 
-For better compatibility, the `init` function will be compiled as [`start` function](https://webassembly.github.io/spec/core/syntax/modules.html#start-function), and the `main` function will be exported as `_start`.
+For [`pkgtype(kind: "executable")`](/toolchain/moon/package.md#package-type),
+the WebAssembly start function runs `init` during instantiation. The host
+then calls the exported `_start` function to run `main`.
+
+For `pkgtype(kind: "foreign_library")`, the WebAssembly start function runs
+`init` during instantiation. The host can then call the exported functions
+directly. Using the start function avoids adding an extra export such as
+`_start` that could break compatibility with the host's expected ABI.
+MoonBit aims to preserve ABI compatibility but does not guarantee it.
 
 ```{note}
 For Wasm backends, all functions interacting with outside world relies on the host. For example, the `println` for Wasm and Wasm GC backend relies on importing a function `spectest.print_char` that prints a UTF-16 code unit for each call. The `env` package in standard library and some packages in `moonbitlang/x` relies on specific host function defined for MoonBit runtime. Avoid using them if you want to make the generated Wasm portable.

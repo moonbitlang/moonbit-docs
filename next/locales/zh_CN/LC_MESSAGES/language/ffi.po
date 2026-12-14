@@ -89,16 +89,22 @@ msgstr "多值"
 msgid "reference-types"
 msgstr "引用类型"
 
-#: ../../language/ffi.md:33 ../../language/ffi.md:46
+#: ../../language/ffi.md:33
 msgid ""
-"For better compatibility, the `init` function will be compiled as "
-"[`start` "
-"function](https://webassembly.github.io/spec/core/syntax/modules.html"
-"#start-function), and the `main` function will be exported as `_start`."
-msgstr ""
-"为了更好的兼容性，`init` 函数会被编译成 [start "
-"function](https://webassembly.github.io/spec/core/syntax/modules.html"
-"#start-function)，而 `main` 函数会被导出为 `_start`。"
+"For [`pkgtype(kind: \"executable\")`](/toolchain/moon/package.md#package-"
+"type), instantiating the module does not run `init`. The host must call "
+"the exported `_start` function, which runs `init` and then `main`."
+msgstr "对于 [`pkgtype(kind: \"executable\")`](/toolchain/moon/package.md#package-type)，实例化模块时不会执行 `init`。宿主必须调用导出的 `_start` 函数，该函数依次执行 `init` 和 `main`。"
+
+#: ../../language/ffi.md:37 ../../language/ffi.md:58
+msgid ""
+"For `pkgtype(kind: \"foreign_library\")`, the WebAssembly start function "
+"runs `init` during instantiation. The host can then call the exported "
+"functions directly. Using the start function avoids adding an extra "
+"export such as `_start` that could break compatibility with the host's "
+"expected ABI. MoonBit aims to preserve ABI compatibility but does not "
+"guarantee it."
+msgstr "对于 `pkgtype(kind: \"foreign_library\")`，WebAssembly 的启动函数会在实例化时执行 `init`。随后宿主可以直接调用导出的函数。使用启动函数可以避免额外导出 `_start` 等函数，因为这些导出可能与宿主预期的 ABI 不兼容。MoonBit 力求保持 ABI 兼容性，但不作保证。"
 
 #: ../../language/ffi.md:36 ../../language/ffi.md:49
 msgid ""
@@ -127,6 +133,13 @@ msgstr ""
 #: ../../language/ffi.md:44
 msgid "JS string builtins"
 msgstr ""
+
+#: ../../language/ffi.md:54
+msgid ""
+"For [`pkgtype(kind: \"executable\")`](/toolchain/moon/package.md#package-"
+"type), the WebAssembly start function runs `init` during instantiation. "
+"The host then calls the exported `_start` function to run `main`."
+msgstr "对于 [`pkgtype(kind: \"executable\")`](/toolchain/moon/package.md#package-type)，WebAssembly 的启动函数会在实例化时执行 `init`。随后宿主调用导出的 `_start` 函数来执行 `main`。"
 
 #: ../../language/ffi.md:55
 msgid ""

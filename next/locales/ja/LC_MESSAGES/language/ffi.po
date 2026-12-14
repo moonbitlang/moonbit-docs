@@ -87,16 +87,22 @@ msgstr "multi-value"
 msgid "reference-types"
 msgstr "reference-types"
 
-#: ../../language/ffi.md:33 ../../language/ffi.md:46
+#: ../../language/ffi.md:33
 msgid ""
-"For better compatibility, the `init` function will be compiled as "
-"[`start` "
-"function](https://webassembly.github.io/spec/core/syntax/modules.html"
-"#start-function), and the `main` function will be exported as `_start`."
-msgstr ""
-"互換性を高めるため、`init` 関数は [`start` "
-"関数](https://webassembly.github.io/spec/core/syntax/modules.html#start-"
-"function) としてコンパイルされ、`main` 関数は `_start` としてエクスポートされます。"
+"For [`pkgtype(kind: \"executable\")`](/toolchain/moon/package.md#package-"
+"type), instantiating the module does not run `init`. The host must call "
+"the exported `_start` function, which runs `init` and then `main`."
+msgstr "[`pkgtype(kind: \"executable\")`](/toolchain/moon/package.md#package-type) の場合、モジュールをインスタンス化しても `init` は実行されません。ホストはエクスポートされた `_start` 関数を呼び出す必要があります。この関数は `init`、`main` の順に実行します。"
+
+#: ../../language/ffi.md:37 ../../language/ffi.md:58
+msgid ""
+"For `pkgtype(kind: \"foreign_library\")`, the WebAssembly start function "
+"runs `init` during instantiation. The host can then call the exported "
+"functions directly. Using the start function avoids adding an extra "
+"export such as `_start` that could break compatibility with the host's "
+"expected ABI. MoonBit aims to preserve ABI compatibility but does not "
+"guarantee it."
+msgstr "`pkgtype(kind: \"foreign_library\")` の場合、インスタンス化時に WebAssembly の start 関数が `init` を実行します。その後、ホストはエクスポートされた関数を直接呼び出せます。start 関数を使うことで、ホストが想定する ABI との互換性を損なうおそれのある `_start` などの関数を追加でエクスポートせずに済みます。MoonBit は ABI の互換性の維持を目指していますが、保証はしていません。"
 
 #: ../../language/ffi.md:36 ../../language/ffi.md:49
 msgid ""
@@ -128,6 +134,13 @@ msgstr ""
 #: ../../language/ffi.md:44
 msgid "JS string builtins"
 msgstr "JS string builtins"
+
+#: ../../language/ffi.md:54
+msgid ""
+"For [`pkgtype(kind: \"executable\")`](/toolchain/moon/package.md#package-"
+"type), the WebAssembly start function runs `init` during instantiation. "
+"The host then calls the exported `_start` function to run `main`."
+msgstr "[`pkgtype(kind: \"executable\")`](/toolchain/moon/package.md#package-type) の場合、インスタンス化時に WebAssembly の start 関数が `init` を実行します。その後、ホストがエクスポートされた `_start` 関数を呼び出すと、`main` が実行されます。"
 
 #: ../../language/ffi.md:55
 msgid ""
