@@ -129,7 +129,6 @@ This page lists all error codes produced by the MoonBit compiler.
 * [E3019](https://docs.moonbitlang.com/en/latest/language/error_codes/E3019.html)
 * [E3020](https://docs.moonbitlang.com/en/latest/language/error_codes/E3020.html)
 * [E3021](https://docs.moonbitlang.com/en/latest/language/error_codes/E3021.html)
-* [E3022](https://docs.moonbitlang.com/en/latest/language/error_codes/E3022.html)
 * [E3023](https://docs.moonbitlang.com/en/latest/language/error_codes/E3023.html)
 * [E3024](https://docs.moonbitlang.com/en/latest/language/error_codes/E3024.html)
 * [E3026](https://docs.moonbitlang.com/en/latest/language/error_codes/E3026.html)

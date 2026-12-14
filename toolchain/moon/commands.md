@@ -105,7 +105,6 @@ Build the current package
 * `-d`, `--deny-warn` — Treat all warnings as errors
 * `--no-render` — Don't render diagnostics from moonc (don't pass '-error-format json' to moonc)
 * `--warn-list <WARN_LIST>` — Warn list config
-* `--alert-list <ALERT_LIST>` — Alert list config
 * `-j`, `--jobs <JOBS>` — Set the max number of jobs to run in parallel
 * `--render-no-loc <MIN_LEVEL>` — Render no-location diagnostics starting from a certain level
 
@@ -144,7 +143,6 @@ backend is included. Use `--no-mbti` to skip updating interface files.
 * `-d`, `--deny-warn` — Treat all warnings as errors
 * `--no-render` — Don't render diagnostics from moonc (don't pass '-error-format json' to moonc)
 * `--warn-list <WARN_LIST>` — Warn list config
-* `--alert-list <ALERT_LIST>` — Alert list config
 * `-j`, `--jobs <JOBS>` — Set the max number of jobs to run in parallel
 * `--render-no-loc <MIN_LEVEL>` — Render no-location diagnostics starting from a certain level
 
@@ -187,7 +185,6 @@ Run a main package
 * `-d`, `--deny-warn` — Treat all warnings as errors
 * `--no-render` — Don't render diagnostics from moonc (don't pass '-error-format json' to moonc)
 * `--warn-list <WARN_LIST>` — Warn list config
-* `--alert-list <ALERT_LIST>` — Alert list config
 * `-j`, `--jobs <JOBS>` — Set the max number of jobs to run in parallel
 * `--render-no-loc <MIN_LEVEL>` — Render no-location diagnostics starting from a certain level
 
@@ -224,7 +221,6 @@ Test the current package
 * `-d`, `--deny-warn` — Treat all warnings as errors
 * `--no-render` — Don't render diagnostics from moonc (don't pass '-error-format json' to moonc)
 * `--warn-list <WARN_LIST>` — Warn list config
-* `--alert-list <ALERT_LIST>` — Alert list config
 * `-j`, `--jobs <JOBS>` — Set the max number of jobs to run in parallel
 * `--render-no-loc <MIN_LEVEL>` — Render no-location diagnostics starting from a certain level
 
@@ -334,7 +330,6 @@ Run benchmarks in the current package
 * `-d`, `--deny-warn` — Treat all warnings as errors
 * `--no-render` — Don't render diagnostics from moonc (don't pass '-error-format json' to moonc)
 * `--warn-list <WARN_LIST>` — Warn list config
-* `--alert-list <ALERT_LIST>` — Alert list config
 * `-j`, `--jobs <JOBS>` — Set the max number of jobs to run in parallel
 * `--render-no-loc <MIN_LEVEL>` — Render no-location diagnostics starting from a certain level
 
