@@ -1203,6 +1203,8 @@ cancellable_defer          Fragile cancellable async code inside `defer`/`errdef
 pending_deprecated         Usage of an API marked `#pending_deprecated`, to migrate with `moon fix`.  99 off
 mixed_multiline_string     Mixed `$|` and `#|` prefixes in a multiline string.            100 off
 unsafe_operation           usage of an API marked `#unsafe`                               101 off
+pub_struct_all_private     Public struct with only private fields.                        102 warn
+based_int_float_literal    Based integer literal overloaded as Float, Double, or Json.    103 warn
 all                        all warnings
 state: warn = enabled, error = promoted to error, off = disabled
 note: default alert exceptions: alert_unsafe=off

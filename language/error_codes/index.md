@@ -106,6 +106,8 @@ This page lists all error codes produced by the MoonBit compiler.
 * [E0099](https://docs.moonbitlang.com/en/latest/language/error_codes/E0099.html)
 * [E0100](https://docs.moonbitlang.com/en/latest/language/error_codes/E0100.html)
 * [E0101](https://docs.moonbitlang.com/en/latest/language/error_codes/E0101.html)
+* [E0102](https://docs.moonbitlang.com/en/latest/language/error_codes/E0102.html)
+* [E0103](https://docs.moonbitlang.com/en/latest/language/error_codes/E0103.html)
 * [E1000](https://docs.moonbitlang.com/en/latest/language/error_codes/E1000.html)
 * [E1001](https://docs.moonbitlang.com/en/latest/language/error_codes/E1001.html)
 * [E3001](https://docs.moonbitlang.com/en/latest/language/error_codes/E3001.html)
