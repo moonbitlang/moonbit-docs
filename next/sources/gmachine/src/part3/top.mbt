@@ -4,8 +4,6 @@ fn run(codes : List[String]) -> String {
     let tokens = tokenize(code)
     let code = try tokens.parse_sc() catch {
       ParseError(s) => abort(s)
-    } else {
-      expr => expr
     }
     let code = code.compileSC()
     return code
