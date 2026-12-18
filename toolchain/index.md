@@ -18,6 +18,7 @@
   * [Use and publish packages](https://docs.moonbitlang.com/en/latest/toolchain/moon/package-manage-tour.html)
   * [Workspace Support](https://docs.moonbitlang.com/en/latest/toolchain/moon/workspace.html)
   * [Command-Line Help for `moon`](https://docs.moonbitlang.com/en/latest/toolchain/moon/commands.html)
+  * [Shell completion](https://docs.moonbitlang.com/en/latest/toolchain/moon/shell-completion.html)
   * [Module Configuration](https://docs.moonbitlang.com/en/latest/toolchain/moon/module.html)
   * [Package Configuration](https://docs.moonbitlang.com/en/latest/toolchain/moon/package.html)
   * [Measuring code coverage](https://docs.moonbitlang.com/en/latest/toolchain/moon/coverage.html)

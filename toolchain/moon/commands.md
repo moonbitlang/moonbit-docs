@@ -52,6 +52,8 @@ installing them first, see [Running Scripts and Tools with `moonx`](https://docs
 
 ## `moon`
 
+The build system and package manager for MoonBit.
+
 **Usage:** `moon [OPTIONS] <COMMAND>`
 
 **Subcommands:**
@@ -89,8 +91,20 @@ installing them first, see [Running Scripts and Tools with `moonx`](https://docs
 * `coverage` — Code coverage utilities
 * `generate-build-matrix` — Generate build matrix for benchmarking (legacy feature)
 * `upgrade` — Upgrade toolchains
-* `shell-completion` — Generate shell completion for bash/elvish/fish/pwsh/zsh to stdout
+* `shell-completion` — Print a shell completion script to stdout
 * `version` — Print version information and exit
+
+**Options:**
+
+* `-V`, `--version` — Print all version information and exit
+* `-C <DIR>` — Change to DIR before doing anything else (must appear before the subcommand). Relative paths in other options and arguments are interpreted relative to DIR. Example: `moon -C a run .` runs the same as invoking `moon run .` from within `a`
+* `--target-dir <TARGET_DIR>` — The target directory. Defaults to `<project-root>/_build`, or `<source-dir>/_build/<file-name>` for a standalone file
+* `-q`, `--quiet` — Reduce log output while keeping command results visible
+* `-v`, `--verbose` — Increase verbosity
+* `--trace` — Trace the execution of the program
+* `--dry-run` — Preview what the command would do, where supported
+* `-Z`, `--unstable-feature <UNSTABLE_FEATURE>` — Enable a comma-separated list of unstable features (must appear before the subcommand). You can also set `MOON_UNSTABLE`.
+* `-h`, `--help` — Print help
 
 ## `moon new`
 
@@ -127,7 +141,7 @@ A successful build also lists each executable and foreign library it built on st
   Possible values: `wasm`, `wasm-gc`, `js`, `native`, `llvm`, `all`
 * `--enable-coverage` — Enable coverage instrumentation
 * `--sort-input` — Sort input files
-* `--output-wat` — Output WAT instead of WASM
+* `--output-wat` — [Deprecated] Output WebAssembly text. Use `wasm-tools print` on the generated .wasm file instead
 * `-d`, `--deny-warn` — Treat all warnings as errors
 * `--no-render` — Don't render diagnostics (in raw human-readable format)
 * `--output-json` — Output diagnostics in JSON format
@@ -165,7 +179,7 @@ A successful check also updates `pkg.generated.mbti` of the checked local packag
   Possible values: `wasm`, `wasm-gc`, `js`, `native`, `llvm`, `all`
 * `--enable-coverage` — Enable coverage instrumentation
 * `--sort-input` — Sort input files
-* `--output-wat` — Output WAT instead of WASM
+* `--output-wat` — [Deprecated] Output WebAssembly text. Use `wasm-tools print` on the generated .wasm file instead
 * `-d`, `--deny-warn` — Treat all warnings as errors
 * `--no-render` — Don't render diagnostics (in raw human-readable format)
 * `--output-json` — Output diagnostics in JSON format
@@ -262,7 +276,7 @@ Run a main package
   Possible values: `wasm`, `wasm-gc`, `js`, `native`, `llvm`, `all`
 * `--enable-coverage` — Enable coverage instrumentation
 * `--sort-input` — Sort input files
-* `--output-wat` — Output WAT instead of WASM
+* `--output-wat` — [Deprecated] Output WebAssembly text. Use `wasm-tools print` on the generated .wasm file instead
 * `-d`, `--deny-warn` — Treat all warnings as errors
 * `--no-render` — Don't render diagnostics (in raw human-readable format)
 * `--output-json` — Output diagnostics in JSON format
@@ -304,7 +318,7 @@ Test executables run in parallel using the available CPU count by default. Use `
   Possible values: `wasm`, `wasm-gc`, `js`, `native`, `llvm`, `all`
 * `--enable-coverage` — Enable coverage instrumentation
 * `--sort-input` — Sort input files
-* `--output-wat` — Output WAT instead of WASM
+* `--output-wat` — [Deprecated] Output WebAssembly text. Use `wasm-tools print` on the generated .wasm file instead
 * `-d`, `--deny-warn` — Treat all warnings as errors
 * `--no-render` — Don't render diagnostics (in raw human-readable format)
 * `--output-json` — Output diagnostics in JSON format
@@ -415,7 +429,7 @@ Explain compiler diagnostics and language topics
 
 Generate public interface (`.mbti`) files for all packages in the module or workspace
 
-By default, `moon info` writes `pkg.generated.mbti` using the preferred target of each selected module, falling back to `wasm`.
+By default, `moon info` writes `pkg.generated.mbti` for each selected package using its module's `preferred_target`, falling back to `wasm` if unset.
 
 `--target` inspects backend-specific interfaces and reports differences, but does not change which backend is written to `pkg.generated.mbti`.
 
@@ -456,7 +470,7 @@ Run benchmarks in the current package
   Possible values: `wasm`, `wasm-gc`, `js`, `native`, `llvm`, `all`
 * `--enable-coverage` — Enable coverage instrumentation
 * `--sort-input` — Sort input files
-* `--output-wat` — Output WAT instead of WASM
+* `--output-wat` — [Deprecated] Output WebAssembly text. Use `wasm-tools print` on the generated .wasm file instead
 * `-d`, `--deny-warn` — Treat all warnings as errors
 * `--no-render` — Don't render diagnostics (in raw human-readable format)
 * `--output-json` — Output diagnostics in JSON format
@@ -718,7 +732,7 @@ Package the current module
 **Options:**
 
 * `--frozen` — Do not sync dependencies, assuming local dependencies are up-to-date
-* `--list`
+* `--list` — Create the module archive and list its files on stderr
 
 ## `moon deprecate`
 
@@ -829,164 +843,11 @@ Upgrade toolchains
 
 ## `moon shell-completion`
 
-Generate shell completion for bash/elvish/fish/pwsh/zsh to stdout
+Print a shell completion script to stdout
 
 **Usage:** `moon shell-completion [OPTIONS]`
 
-Discussion:
-Enable tab completion for Bash, Elvish, Fish, Zsh, or PowerShell
-The script is output on `stdout`, allowing one to re-direct the
-output to the file of their choosing. Where you place the file
-will depend on which shell, and which operating system you are
-using. Your particular configuration may also determine where
-these scripts need to be placed.
-
-The completion scripts won't update itself, so you may need to
-periodically run this command to get the latest completions.
-Or you may put `eval "$(moon shell-completion --shell <SHELL>)"`
-in your shell's rc file to always load newest completions on startup.
-Although it's considered not as efficient as having the completions
-script installed.
-
-Here are some common set ups for the three supported shells under
-Unix and similar operating systems (such as GNU/Linux).
-
-Bash:
-
-Completion files are commonly stored in `/etc/bash_completion.d/` for
-system-wide commands, but can be stored in
-`~/.local/share/bash-completion/completions` for user-specific commands.
-Run the command:
-
-```none
-$ mkdir -p ~/.local/share/bash-completion/completions
-$ moon shell-completion --shell bash >> ~/.local/share/bash-completion/completions/moon
-```
-
-This installs the completion script. You may have to log out and
-log back in to your shell session for the changes to take effect.
-
-Bash (macOS/Homebrew):
-
-Homebrew stores bash completion files within the Homebrew directory.
-With the `bash-completion` brew formula installed, run the command:
-
-```none
-$ mkdir -p $(brew --prefix)/etc/bash_completion.d
-$ moon shell-completion --shell bash > $(brew --prefix)/etc/bash_completion.d/moon.bash-completion
-```
-
-Fish:
-
-Fish completion files are commonly stored in
-`$HOME/.config/fish/completions`. Run the command:
-
-```none
-$ mkdir -p ~/.config/fish/completions
-$ moon shell-completion --shell fish > ~/.config/fish/completions/moon.fish
-```
-
-This installs the completion script. You may have to log out and
-log back in to your shell session for the changes to take effect.
-
-Elvish:
-
-Elvish completions are commonly stored in a single `completers` module.
-A typical module search path is `~/.config/elvish/lib`, and
-running the command:
-
-```none
-$ moon shell-completion --shell elvish >> ~/.config/elvish/lib/completers.elv
-```
-
-will install the completions script. Note that use `>>` (append)
-instead of `>` (overwrite) to prevent overwriting the existing completions
-for other commands. Then prepend your rc.elv with:
-
-```none
-`use completers`
-```
-
-to load the `completers` module and enable completions.
-
-Zsh:
-
-ZSH completions are commonly stored in any directory listed in
-your `$fpath` variable. To use these completions, you must either
-add the generated script to one of those directories, or add your
-own to this list.
-
-Adding a custom directory is often the safest bet if you are
-unsure of which directory to use. First create the directory; for
-this example we'll create a hidden directory inside our `$HOME`
-directory:
-
-```none
-$ mkdir ~/.zfunc
-```
-
-Then add the following lines to your `.zshrc` just before
-`compinit`:
-
-```none
-fpath+=~/.zfunc
-```
-
-Now you can install the completions script using the following
-command:
-
-```none
-$ moon shell-completion --shell zsh > ~/.zfunc/_moon
-```
-
-You must then open a new zsh session, or simply run
-
-```none
-$ . ~/.zshrc
-```
-
-for the new completions to take effect.
-
-Custom locations:
-
-Alternatively, you could save these files to the place of your
-choosing, such as a custom directory inside your $HOME. Doing so
-will require you to add the proper directives, such as `source`ing
-inside your login script. Consult your shells documentation for
-how to add such directives.
-
-PowerShell:
-
-The powershell completion scripts require PowerShell v5.0+ (which
-comes with Windows 10, but can be downloaded separately for windows 7
-or 8.1).
-
-First, check if a profile has already been set
-
-```none
-PS C:\> Test-Path $profile
-```
-
-If the above command returns `False` run the following
-
-```none
-PS C:\> New-Item -path $profile -type file -force
-```
-
-Now open the file provided by `$profile` (if you used the
-`New-Item` command it will be
-`${env:USERPROFILE}\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1`
-
-Next, we either save the completions file into our profile, or
-into a separate file and source it inside our profile. To save the
-completions into our profile simply use
-
-```none
-PS C:\> moon shell-completion --shell powershell >>
-${env:USERPROFILE}\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
-```
-
-This discussion is taken from `rustup completions` command with some changes.
+For installation instructions, see [Shell completion](https://docs.moonbitlang.com/en/latest/toolchain/moon/shell-completion.html).
 
 **Options:**
 
