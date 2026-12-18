@@ -9,6 +9,7 @@ moonx
 package-manage-tour
 workspace
 commands
+shell-completion
 module
 package
 coverage

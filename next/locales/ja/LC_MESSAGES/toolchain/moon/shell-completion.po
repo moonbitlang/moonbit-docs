@@ -1,0 +1,210 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, MoonBit Technology Co., Ltd
+# This file is distributed under the same license as the MoonBit package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: MoonBit \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-18 17:10+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.16.0\n"
+
+#: ../../toolchain/moon/shell-completion.md:1
+msgid "Shell completion"
+msgstr "シェル補完"
+
+#: ../../toolchain/moon/shell-completion.md:3
+msgid ""
+"Follow the instructions for your shell to enable tab completion. After "
+"upgrading Moon, regenerate the script to pick up new commands and "
+"options."
+msgstr "お使いのシェルの手順に従ってタブ補完を有効にしてください。Moon の更新後はスクリプトを再生成して、新しいコマンドとオプションを反映してください。"
+
+#: ../../toolchain/moon/shell-completion.md:7
+msgid "Bash"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:9
+msgid ""
+"With `bash-completion` enabled, save the script in your user completions "
+"directory."
+msgstr "`bash-completion` を有効にして、ユーザーの補完用ディレクトリにスクリプトを保存します。"
+
+#: ../../toolchain/moon/shell-completion.md:12
+msgid ""
+"mkdir -p ~/.local/share/bash-completion/completions\n"
+"moon shell-completion --shell bash > ~/.local/share/bash-"
+"completion/completions/moon\n"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:17
+#: ../../toolchain/moon/shell-completion.md:40
+msgid ""
+"This installs the completion script. You may have to log out and log back"
+" in to your shell session for the changes to take effect."
+msgstr "これで補完スクリプトがインストールされます。変更を反映するには再ログインが必要な場合があります。"
+
+#: ../../toolchain/moon/shell-completion.md:20
+msgid "Bash (macOS/Homebrew)"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:22
+msgid ""
+"Homebrew stores bash completion files within the Homebrew directory. With"
+" the `bash-completion` brew formula installed, run the command:"
+msgstr "Homebrew は自身のディレクトリ内に Bash 補完ファイルを保存します。`bash-completion` をインストールしてから次を実行します："
+
+#: ../../toolchain/moon/shell-completion.md:25
+msgid ""
+"mkdir -p \"$(brew --prefix)/etc/bash_completion.d\"\n"
+"moon shell-completion --shell bash > \"$(brew "
+"--prefix)/etc/bash_completion.d/moon.bash-completion\"\n"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:30
+msgid "Fish"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:32
+msgid ""
+"Fish completion files are commonly stored in "
+"`$HOME/.config/fish/completions`. Run the command:"
+msgstr "Fish の補完ファイルは通常 `$HOME/.config/fish/completions` に置きます。次を実行します："
+
+#: ../../toolchain/moon/shell-completion.md:35
+msgid ""
+"mkdir -p ~/.config/fish/completions\n"
+"moon shell-completion --shell fish > ~/.config/fish/completions/moon.fish"
+"\n"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:43
+msgid "Elvish"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:45
+msgid ""
+"Append the script to the shared `completers` module. Use `>>` to preserve"
+" completions for other commands."
+msgstr "共有の `completers` モジュールにスクリプトを追記します。他のコマンドの補完を残すために `>>` を使います。"
+
+#: ../../toolchain/moon/shell-completion.md:48
+msgid ""
+"mkdir -p ~/.config/elvish/lib\n"
+"moon shell-completion --shell elvish >> "
+"~/.config/elvish/lib/completers.elv\n"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:53
+msgid "Add the following line to `~/.config/elvish/rc.elv` to load the module."
+msgstr "モジュールを読み込むには `~/.config/elvish/rc.elv` に次の行を追加します。"
+
+#: ../../toolchain/moon/shell-completion.md:55
+msgid "use completers\n"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:59
+msgid "Zsh"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:61
+msgid ""
+"ZSH completions are commonly stored in any directory listed in your "
+"`$fpath` variable. To use these completions, you must either add the "
+"generated script to one of those directories, or add your own to this "
+"list."
+msgstr "Zsh では通常、`$fpath` に含まれるディレクトリに補完を保存します。生成したスクリプトをそこに置くか、独自のディレクトリをリストに追加してください。"
+
+#: ../../toolchain/moon/shell-completion.md:66
+msgid ""
+"Adding a custom directory is often the safest bet if you are unsure of "
+"which directory to use. First create the directory; for this example "
+"we'll create a hidden directory inside our `$HOME` directory:"
+msgstr "保存先に迷った場合は独自のディレクトリを追加すると安全です。ここでは `$HOME` に隠しディレクトリを作成します："
+
+#: ../../toolchain/moon/shell-completion.md:71
+msgid "mkdir -p ~/.zfunc\n"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:75
+msgid "Then add the following lines to your `.zshrc` just before `compinit`:"
+msgstr "次に `.zshrc` の `compinit` の直前に以下を追加します："
+
+#: ../../toolchain/moon/shell-completion.md:78
+msgid "fpath+=~/.zfunc\n"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:82
+msgid "Now you can install the completions script using the following command:"
+msgstr "次のコマンドで補完スクリプトをインストールします："
+
+#: ../../toolchain/moon/shell-completion.md:85
+msgid "moon shell-completion --shell zsh > ~/.zfunc/_moon\n"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:89
+msgid "To enable completion, start a new Zsh session or run:"
+msgstr "補完を有効にするには、新しい Zsh セッションを開始するか、次を実行します："
+
+#: ../../toolchain/moon/shell-completion.md:91
+msgid ". ~/.zshrc\n"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:95
+msgid "PowerShell"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:97
+msgid ""
+"In PowerShell 5.0 or later, create your profile if needed and save the "
+"completion script in a separate file next to it. The script's `using "
+"namespace` statements must come before other statements."
+msgstr "PowerShell 5.0 以降では、プロファイルがなければ作成し、同じディレクトリに補完スクリプトを別ファイルとして保存します。スクリプトの `using namespace` 文は他の文よりも前に置く必要があります。"
+
+#: ../../toolchain/moon/shell-completion.md:101
+msgid ""
+"if (-not (Test-Path -LiteralPath $PROFILE)) {\n"
+"    New-Item -ItemType File -Path $PROFILE -Force | Out-Null\n"
+"}\n"
+"moon shell-completion --shell powershell |\n"
+"    Set-Content -LiteralPath \"${PROFILE}.moon.ps1\" -Encoding UTF8\n"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:109
+msgid ""
+"Add the following line to the file at `$PROFILE` once, including the "
+"leading dot and space."
+msgstr "`$PROFILE` が指すファイルに次の行を一度だけ追加します。先頭のドットと空白も含めてください。"
+
+#: ../../toolchain/moon/shell-completion.md:112
+msgid ". \"${PROFILE}.moon.ps1\"\n"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:116
+msgid ""
+"Restart PowerShell to enable completion. To update the script, rerun the "
+"`moon shell-completion` pipeline above."
+msgstr "PowerShell を再起動して補完を有効にします。スクリプトを更新するには、上記の `moon shell-completion` パイプラインを再実行します。"
+
+#: ../../toolchain/moon/shell-completion.md:119
+msgid "Custom locations"
+msgstr "保存先の変更"
+
+#: ../../toolchain/moon/shell-completion.md:121
+msgid ""
+"If you save the script elsewhere, configure your shell to load it from "
+"that location. See your shell's documentation for instructions."
+msgstr "スクリプトを別の場所に保存する場合は、そこから読み込むようにシェルを設定します。手順はお使いのシェルのドキュメントを参照してください。"
+
+#: ../../toolchain/moon/shell-completion.md:124
+msgid "Adapted from the `rustup completions` command."
+msgstr "`rustup completions` コマンドの説明をもとにしています。"

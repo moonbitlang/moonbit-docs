@@ -1,0 +1,210 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, MoonBit Technology Co., Ltd
+# This file is distributed under the same license as the MoonBit package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: MoonBit \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-18 17:10+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.16.0\n"
+
+#: ../../toolchain/moon/shell-completion.md:1
+msgid "Shell completion"
+msgstr "Shell 补全"
+
+#: ../../toolchain/moon/shell-completion.md:3
+msgid ""
+"Follow the instructions for your shell to enable tab completion. After "
+"upgrading Moon, regenerate the script to pick up new commands and "
+"options."
+msgstr "按照所用 Shell 的说明启用 Tab 补全。升级 Moon 后，请重新生成脚本以支持新的命令和选项。"
+
+#: ../../toolchain/moon/shell-completion.md:7
+msgid "Bash"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:9
+msgid ""
+"With `bash-completion` enabled, save the script in your user completions "
+"directory."
+msgstr "启用 `bash-completion` 后，将脚本保存到当前用户的补全目录。"
+
+#: ../../toolchain/moon/shell-completion.md:12
+msgid ""
+"mkdir -p ~/.local/share/bash-completion/completions\n"
+"moon shell-completion --shell bash > ~/.local/share/bash-"
+"completion/completions/moon\n"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:17
+#: ../../toolchain/moon/shell-completion.md:40
+msgid ""
+"This installs the completion script. You may have to log out and log back"
+" in to your shell session for the changes to take effect."
+msgstr "这会安装补全脚本。你可能需要注销并重新登录 shell 会话，以使更改生效。"
+
+#: ../../toolchain/moon/shell-completion.md:20
+msgid "Bash (macOS/Homebrew)"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:22
+msgid ""
+"Homebrew stores bash completion files within the Homebrew directory. With"
+" the `bash-completion` brew formula installed, run the command:"
+msgstr "Homebrew 会将 bash 补全文件存储在 Homebrew 目录内。在安装了 `bash-completion` 的 Homebrew 软件包后，运行以下命令："
+
+#: ../../toolchain/moon/shell-completion.md:25
+msgid ""
+"mkdir -p \"$(brew --prefix)/etc/bash_completion.d\"\n"
+"moon shell-completion --shell bash > \"$(brew "
+"--prefix)/etc/bash_completion.d/moon.bash-completion\"\n"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:30
+msgid "Fish"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:32
+msgid ""
+"Fish completion files are commonly stored in "
+"`$HOME/.config/fish/completions`. Run the command:"
+msgstr "Fish 补全文件通常存储在 `$HOME/.config/fish/completions` 目录下。运行以下命令："
+
+#: ../../toolchain/moon/shell-completion.md:35
+msgid ""
+"mkdir -p ~/.config/fish/completions\n"
+"moon shell-completion --shell fish > ~/.config/fish/completions/moon.fish"
+"\n"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:43
+msgid "Elvish"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:45
+msgid ""
+"Append the script to the shared `completers` module. Use `>>` to preserve"
+" completions for other commands."
+msgstr "将脚本追加到共享的 `completers` 模块。使用 `>>` 可以保留其他命令的补全设置。"
+
+#: ../../toolchain/moon/shell-completion.md:48
+msgid ""
+"mkdir -p ~/.config/elvish/lib\n"
+"moon shell-completion --shell elvish >> "
+"~/.config/elvish/lib/completers.elv\n"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:53
+msgid "Add the following line to `~/.config/elvish/rc.elv` to load the module."
+msgstr "在 `~/.config/elvish/rc.elv` 中添加以下行以加载模块。"
+
+#: ../../toolchain/moon/shell-completion.md:55
+msgid "use completers\n"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:59
+msgid "Zsh"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:61
+msgid ""
+"ZSH completions are commonly stored in any directory listed in your "
+"`$fpath` variable. To use these completions, you must either add the "
+"generated script to one of those directories, or add your own to this "
+"list."
+msgstr "ZSH 补全文件通常存放在 `$fpath` 变量所列出的任意目录中。要使用这些补全功能，你要么将生成的脚本添加到这些目录之一，要么将你自己的目录添加到这个列表中。"
+
+#: ../../toolchain/moon/shell-completion.md:66
+msgid ""
+"Adding a custom directory is often the safest bet if you are unsure of "
+"which directory to use. First create the directory; for this example "
+"we'll create a hidden directory inside our `$HOME` directory:"
+msgstr "如果你不确定该使用哪个目录，添加一个自定义目录通常是最稳妥的做法。首先创建这个目录；在这个示例中，我们将在 `$HOME` 目录下创建一个隐藏目录："
+
+#: ../../toolchain/moon/shell-completion.md:71
+msgid "mkdir -p ~/.zfunc\n"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:75
+msgid "Then add the following lines to your `.zshrc` just before `compinit`:"
+msgstr "然后，在你的 `.zshrc` 文件里 `compinit` 命令之前添加以下几行："
+
+#: ../../toolchain/moon/shell-completion.md:78
+msgid "fpath+=~/.zfunc\n"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:82
+msgid "Now you can install the completions script using the following command:"
+msgstr "现在可以使用以下命令安装补全脚本："
+
+#: ../../toolchain/moon/shell-completion.md:85
+msgid "moon shell-completion --shell zsh > ~/.zfunc/_moon\n"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:89
+msgid "To enable completion, start a new Zsh session or run:"
+msgstr "要使补全生效，请启动新的 Zsh 会话或运行："
+
+#: ../../toolchain/moon/shell-completion.md:91
+msgid ". ~/.zshrc\n"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:95
+msgid "PowerShell"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:97
+msgid ""
+"In PowerShell 5.0 or later, create your profile if needed and save the "
+"completion script in a separate file next to it. The script's `using "
+"namespace` statements must come before other statements."
+msgstr "在 PowerShell 5.0 或更高版本中，如果配置文件不存在，请先创建它。将补全脚本单独保存在同一目录下，因为脚本的 `using namespace` 语句必须位于其他语句之前。"
+
+#: ../../toolchain/moon/shell-completion.md:101
+msgid ""
+"if (-not (Test-Path -LiteralPath $PROFILE)) {\n"
+"    New-Item -ItemType File -Path $PROFILE -Force | Out-Null\n"
+"}\n"
+"moon shell-completion --shell powershell |\n"
+"    Set-Content -LiteralPath \"${PROFILE}.moon.ps1\" -Encoding UTF8\n"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:109
+msgid ""
+"Add the following line to the file at `$PROFILE` once, including the "
+"leading dot and space."
+msgstr "在 `$PROFILE` 指向的文件中添加以下行，只需添加一次。请保留开头的点和空格。"
+
+#: ../../toolchain/moon/shell-completion.md:112
+msgid ". \"${PROFILE}.moon.ps1\"\n"
+msgstr ""
+
+#: ../../toolchain/moon/shell-completion.md:116
+msgid ""
+"Restart PowerShell to enable completion. To update the script, rerun the "
+"`moon shell-completion` pipeline above."
+msgstr "重启 PowerShell 以启用补全。更新脚本时，重新运行上面的 `moon shell-completion` 管道即可。"
+
+#: ../../toolchain/moon/shell-completion.md:119
+msgid "Custom locations"
+msgstr "自定义位置"
+
+#: ../../toolchain/moon/shell-completion.md:121
+msgid ""
+"If you save the script elsewhere, configure your shell to load it from "
+"that location. See your shell's documentation for instructions."
+msgstr "如果将脚本保存到其他位置，请配置 Shell 从该位置加载脚本。具体步骤请参阅所用 Shell 的文档。"
+
+#: ../../toolchain/moon/shell-completion.md:124
+msgid "Adapted from the `rustup completions` command."
+msgstr "改编自 `rustup completions` 命令的说明。"
