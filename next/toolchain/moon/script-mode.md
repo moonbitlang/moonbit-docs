@@ -53,18 +53,16 @@ in the local registry index.
 Standard library imports such as `moonbitlang/core/async` use the version
 bundled with the toolchain and do not need a version in the import path.
 
-A script may add `*` after an import to bring all definitions from that package
-into its scope. The import may also set a custom package alias with `@alias`:
+Use a package alias such as `@q` to qualify names. To use a specific name
+without the alias, add a `using` declaration after the frontmatter:
 
-```{literalinclude} /sources/script-mode/import-all.mbtx
+```{literalinclude} /sources/script-mode/explicit-import.mbtx
 :language: moonbit
 ```
 
-The package alias remains available, so the example can use both `Queue` and
-`@q.Queue`. Without an explicit `@alias`, the package's default alias is used.
-Import-all syntax is limited to `.mbtx` scripts; regular packages should use
-package aliases or `using` declarations. Prefer explicit imports when name
-conflicts would make a script difficult to read.
+Here, `using @q {type Queue}` brings only `Queue` into scope. The qualified
+name `@q.Queue` still works. Importing all names with `*` is deprecated
+([E0027](/language/error_codes/E0027.md)).
 
 ## Test a `.mbtx` script
 
