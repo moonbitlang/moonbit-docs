@@ -32,12 +32,10 @@ msgstr "某个 import 在 `.mbtx` 脚本之外使用了 `*`。"
 
 #: ../../language/error_codes/E4228.md:7
 msgid ""
-"Import-all syntax brings a package's definitions into the script's scope and "
-"is intentionally limited to script mode. Regular packages must access an "
-"import through its package alias or import selected names with `using`."
-msgstr ""
-"全部导入语法会将一个包中的定义引入脚本作用域，并且有意限定为仅用于脚本模式。"
-"普通包必须通过包别名访问 import，或用 `using` 导入选定的名称。"
+"Package imports in `moon.pkg` do not allow `*`. In [`.mbtx` "
+"scripts](/toolchain/moon/script-mode.md), importing all names with `*` is"
+" deprecated ([E0027](./E0027.md))."
+msgstr "`moon.pkg` 中的导入声明不允许使用 `*`。在 [`.mbtx` 脚本](/toolchain/moon/script-mode.md)中，用 `*` 导入所有名称的语法也已弃用（[E0027](./E0027.md)）。"
 
 #: ../../language/error_codes/E4228.md:11
 msgid "Erroneous example"
@@ -56,14 +54,11 @@ msgstr "建议"
 
 #: ../../language/error_codes/E4228.md:19
 msgid ""
-"Use a normal package alias in `moon.pkg`, then qualify names from that "
-"package. Alternatively, move genuinely script-like code and its import "
-"header to a `.mbtx` file."
-msgstr ""
-"请在 `moon.pkg` 中使用普通的包别名，然后用该别名限定包内名称。或者，将真正适"
-"合作为脚本的代码及其 import 头部移入 `.mbtx` 文件。"
+"Remove `*` from the import. Use a qualified name such as `@list.List` or "
+"bring the type into scope with `using @list {type List}`."
+msgstr "从导入声明中移除 `*`。使用 `@list.List` 这样的限定名，或用 `using @list {type List}` 将类型引入作用域。"
 
-#: ../../language/error_codes/E4228.md:23
+#: ../../language/error_codes/E4228.md:22
 msgid ""
 "import {\n"
 "  \"moonbitlang/core/list\",\n"

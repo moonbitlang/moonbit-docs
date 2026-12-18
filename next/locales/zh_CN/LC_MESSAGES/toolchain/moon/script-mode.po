@@ -122,18 +122,20 @@ msgstr "`moonbitlang/core/async` 等标准库导入使用工具链自带的版�
 
 #: ../../toolchain/moon/script-mode.md:56
 msgid ""
-"A script may add `*` after an import to bring all definitions from that "
-"package into its scope. The import may also set a custom package alias "
-"with `@alias`:"
-msgstr "脚本可以在导入后添加 `*`，将该包中的所有定义引入当前作用域。还可以用 `@alias` 为该导入设置自定义包别名："
+"Use a package alias such as `@q` to qualify names. To use a specific name"
+" without the alias, add a `using` declaration after the frontmatter:"
+msgstr "使用 `@q` 等包别名限定名称。要省略某个名称前的包别名，可以在 frontmatter 后添加 `using` 声明："
 
 #: ../../toolchain/moon/script-mode.md:59
 msgid ""
 "---\n"
 "import {\n"
-"  \"moonbitlang/core/queue\" @q *\n"
+"  \"moonbitlang/core/queue\" @q\n"
 "}\n"
 "---\n"
+"\n"
+"///|\n"
+"using @q {type Queue}\n"
 "\n"
 "///|\n"
 "fn main {\n"
@@ -146,30 +148,24 @@ msgstr ""
 
 #: ../../toolchain/moon/script-mode.md:63
 msgid ""
-"The package alias remains available, so the example can use both `Queue` "
-"and `@q.Queue`. Without an explicit `@alias`, the package's default alias"
-" is used. Import-all syntax is limited to `.mbtx` scripts; regular "
-"packages should use package aliases or `using` declarations. Prefer "
-"explicit imports when name conflicts would make a script difficult to "
-"read."
-msgstr ""
-"包别名仍然可用，因此示例可以同时使用 `Queue` 和 `@q.Queue`。未显式指定 `@alias` "
-"时，使用包的默认别名。全量导入语法仅限 `.mbtx` 脚本；普通包应使用包别名或 `using` "
-"声明。当名称冲突会让脚本难以阅读时，优先使用显式导入。"
+"Here, `using @q {type Queue}` brings only `Queue` into scope. The "
+"qualified name `@q.Queue` still works. Importing all names with `*` is "
+"deprecated ([E0027](/language/error_codes/E0027.md))."
+msgstr "这里的 `using @q {type Queue}` 只将 `Queue` 引入作用域，仍可使用限定名 `@q.Queue`。用 `*` 导入所有名称的语法已弃用（[E0027](/language/error_codes/E0027.md)）。"
 
-#: ../../toolchain/moon/script-mode.md:69
+#: ../../toolchain/moon/script-mode.md:67
 msgid "Test a `.mbtx` script"
 msgstr "测试 `.mbtx` 脚本"
 
-#: ../../toolchain/moon/script-mode.md:71
+#: ../../toolchain/moon/script-mode.md:69
 msgid "Pass a script path to `moon test` to test that script by itself:"
 msgstr "将脚本路径传给 `moon test`，即可单独测试该脚本："
 
-#: ../../toolchain/moon/script-mode.md:73
+#: ../../toolchain/moon/script-mode.md:71
 msgid "moon test script.mbtx\n"
 msgstr ""
 
-#: ../../toolchain/moon/script-mode.md:77
+#: ../../toolchain/moon/script-mode.md:75
 msgid ""
 "The script must define `fn main`, but the generated test entrypoint does "
 "not run it. An explicit `.mbtx` path selects only that script, even when "
@@ -179,33 +175,33 @@ msgstr ""
 "脚本必须定义 `fn main`，但生成的测试入口不会运行它。即使脚本位于项目内，显式传入 `.mbtx` "
 "路径也只会测试该脚本；反过来，对整个包运行测试时不会包含 `.mbtx` 脚本。"
 
-#: ../../toolchain/moon/script-mode.md:82
+#: ../../toolchain/moon/script-mode.md:80
 msgid "Run a `.mbtx` script from stdin"
 msgstr "从 stdin 运行 `.mbtx` 脚本"
 
-#: ../../toolchain/moon/script-mode.md:84
+#: ../../toolchain/moon/script-mode.md:82
 msgid "Moon supports running a `.mbtx` script from stdin:"
 msgstr "Moon 支持从 stdin 运行 `.mbtx` 脚本："
 
-#: ../../toolchain/moon/script-mode.md:86
+#: ../../toolchain/moon/script-mode.md:84
 msgid "$ cat script.mbtx | moon run -\n"
 msgstr "$ cat script.mbtx | moon run -\n"
 
-#: ../../toolchain/moon/script-mode.md:90
+#: ../../toolchain/moon/script-mode.md:88
 msgid "For short scripts, pass the `.mbtx` source directly with `-c`:"
 msgstr "对于简短脚本，可以使用 `-c` 直接传入 `.mbtx` 源码："
 
-#: ../../toolchain/moon/script-mode.md:92
+#: ../../toolchain/moon/script-mode.md:90
 msgid ""
 "$ moon run -c \"<script>\"\n"
 "$ moon run -c 'fn main { println(\"hello\") }'\n"
 msgstr ""
 
-#: ../../toolchain/moon/script-mode.md:97
+#: ../../toolchain/moon/script-mode.md:95
 msgid "You can also use a heredoc, a feature provided by the shell:"
 msgstr "你也可以使用 heredoc（由 shell 提供的一项功能）："
 
-#: ../../toolchain/moon/script-mode.md:99
+#: ../../toolchain/moon/script-mode.md:97
 msgid ""
 "$ moon run - <<EOF\n"
 "fn main {\n"

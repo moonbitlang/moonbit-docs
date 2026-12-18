@@ -32,14 +32,10 @@ msgstr "`.mbtx` スクリプト以外の import で `*` を使用しています
 
 #: ../../language/error_codes/E4228.md:7
 msgid ""
-"Import-all syntax brings a package's definitions into the script's scope and "
-"is intentionally limited to script mode. Regular packages must access an "
-"import through its package alias or import selected names with `using`."
-msgstr ""
-"全インポート構文は、パッケージの定義をスクリプトのスコープへ取り込み、意図的"
-"にスクリプトモードだけで利用できるよう制限されています。通常のパッケージで"
-"は、パッケージエイリアスを通して import にアクセスするか、`using` で選択した"
-"名前をインポートする必要があります。"
+"Package imports in `moon.pkg` do not allow `*`. In [`.mbtx` "
+"scripts](/toolchain/moon/script-mode.md), importing all names with `*` is"
+" deprecated ([E0027](./E0027.md))."
+msgstr "`moon.pkg` のインポートには `*` を使えません。[`.mbtx` スクリプト](/toolchain/moon/script-mode.md)でも、`*` ですべての名前をインポートする構文は非推奨です（[E0027](./E0027.md)）。"
 
 #: ../../language/error_codes/E4228.md:11
 msgid "Erroneous example"
@@ -58,15 +54,11 @@ msgstr "提案"
 
 #: ../../language/error_codes/E4228.md:19
 msgid ""
-"Use a normal package alias in `moon.pkg`, then qualify names from that "
-"package. Alternatively, move genuinely script-like code and its import "
-"header to a `.mbtx` file."
-msgstr ""
-"`moon.pkg` では通常のパッケージエイリアスを使用し、そのパッケージの名前を修飾"
-"してください。または、実際にスクリプトとして適したコードと import ヘッダーを "
-"`.mbtx` ファイルへ移します。"
+"Remove `*` from the import. Use a qualified name such as `@list.List` or "
+"bring the type into scope with `using @list {type List}`."
+msgstr "インポートから `*` を削除し、`@list.List` のような修飾名を使うか、`using @list {type List}` で型をスコープに導入してください。"
 
-#: ../../language/error_codes/E4228.md:23
+#: ../../language/error_codes/E4228.md:22
 msgid ""
 "import {\n"
 "  \"moonbitlang/core/list\",\n"
