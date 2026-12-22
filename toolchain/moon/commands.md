@@ -103,7 +103,6 @@ The build system and package manager for MoonBit.
 * `-v`, `--verbose` — Increase verbosity
 * `--trace` — Trace the execution of the program
 * `--dry-run` — Preview what the command would do, where supported
-* `-Z`, `--unstable-feature <UNSTABLE_FEATURE>` — Enable a comma-separated list of unstable features (must appear before the subcommand). You can also set `MOON_UNSTABLE`.
 * `-h`, `--help` — Print help
 
 ## `moon new`
@@ -419,6 +418,15 @@ Generate documentation or searching documentation for a symbol
 Explain compiler diagnostics and language topics
 
 **Usage:** `moon explain <--diagnostic [<ID_OR_NAME>]|--attribute [<NAME>]>`
+
+Resources:
+
+* Docs: [https://docs.moonbitlang.com](https://docs.moonbitlang.com)
+* Skills: [https://github.com/moonbitlang/skills](https://github.com/moonbitlang/skills)
+
+Use `moon explain --diagnostic` to list diagnostic codes and names.
+
+Use `moon explain --attribute` to list attributes.
 
 **Options:**
 
